@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>로봇청소기 DB — 스펙·가격 비교</title>
-<meta name="description" content="제조사 공식 홈페이지로 검증한 로봇청소기 스펙과 쿠팡·네이버 가격을 모델별로 비교합니다.">
+<title id="page-title">로봇청소기 DB — 스펙·가격 비교</title>
+<meta name="description" id="page-desc" content="제조사 공식 홈페이지로 검증한 로봇청소기 스펙과 쿠팡·네이버·알리 가격을 모델별로 비교합니다.">
 <style>
 /* White shopping-mall design, fixed light even when the device is in dark mode. */
 :root{color-scheme:light;--bg:#fff;--surface:#fff;--text:#111;--dim:#888;--line:rgba(0,0,0,.07);--accent:#0064ff;--red:#e60023;--soft:#f7f7f8;--banner:#eef4ff;--banner-dim:#4a5a75}
@@ -13,10 +13,10 @@
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:2rem}a{color:inherit}
 .wrap{max-width:72rem;margin:0 auto;padding:0 1rem}
 header{position:sticky;top:0;z-index:30;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 95%,transparent);backdrop-filter:blur(8px)}
-.head-top{display:flex;align-items:center;gap:.75rem;padding-top:.75rem}
-.logo{font-size:19px;font-weight:800;letter-spacing:-.02em;margin:0}.logo span{color:var(--accent)}
-nav{margin-left:auto;display:flex;gap:1rem;font-size:13px;font-weight:600;color:var(--dim)}
-nav button{font-weight:600;color:var(--dim);padding:0}nav button.on{font-weight:800;color:var(--red)}nav button:disabled{opacity:.4;cursor:default}
+.head-top{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .75rem;padding-top:.75rem}
+.logo{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:0;white-space:nowrap;flex:none}@media(min-width:640px){.logo{font-size:19px}}.logo span{color:var(--accent)}
+nav{margin-left:auto;display:flex;gap:.5rem;font-size:12px;font-weight:600;color:var(--dim);white-space:nowrap;align-items:center}@media(min-width:640px){nav{gap:1rem;font-size:13px}}
+nav button{font-weight:600;color:var(--dim);padding:0}nav button.on{font-weight:800;color:var(--red)}nav select.lang{border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem;font-weight:800;color:var(--accent);white-space:nowrap;flex:none}nav button:disabled{opacity:.4;cursor:default}
 .search{position:relative;padding:.75rem 0}
 .search svg{position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--accent)}
 .search input{width:100%;border:2px solid var(--accent);border-radius:999px;background:var(--surface);color:var(--text);padding:.65rem 1rem .65rem 2.75rem;font-size:15px;font-weight:500;outline:none}
@@ -35,6 +35,17 @@ main{padding-bottom:8rem}
 @media(min-width:640px){.hotdeal-grid{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1024px){.hotdeal-grid{grid-template-columns:repeat(3,1fr)}}
 .hotdeal-card{display:block;text-decoration:none;border:1px solid #ffd7dd;background:#fff5f6;border-radius:1rem;padding:.75rem 1rem}
+.breakdown{display:block;margin-top:.5rem;border-radius:.75rem;background:rgba(255,255,255,.7);padding:.5rem .75rem}
+.breakdown .bt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 .5rem;font-size:11px;font-weight:800;color:var(--red)}
+.breakdown .rows{margin-top:.25rem;display:grid;grid-template-columns:1fr 1fr;gap:.1rem .75rem;font-size:12px}
+.breakdown .row{display:flex;justify-content:space-between;gap:.5rem}
+.breakdown .row .k{font-weight:600;color:var(--dim)}
+.breakdown .row .sign{font-weight:800;color:var(--red);margin-right:.15rem}
+.breakdown .row .v{font-weight:700;font-variant-numeric:tabular-nums}
+.breakdown .final{border-top:1px solid #ffd7dd;padding-top:.25rem}
+.breakdown .final .k{font-weight:800;color:var(--text)}
+.breakdown .final .v{font-weight:800;color:var(--red)}
+.breakdown.large{margin-top:.75rem}.breakdown.large .rows{font-size:13px}
 .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:1.5rem;border-bottom:1px solid var(--line);padding-bottom:.75rem}
 .toolbar .count{font-size:14px;color:var(--dim);margin:0}.toolbar .count b{color:var(--text);font-weight:800}
 .toolbar .right{margin-left:auto;display:flex;align-items:center;gap:.5rem}
@@ -71,7 +82,7 @@ select{border:1px solid var(--line);border-radius:999px;background:var(--surface
 .spec-mini dt{color:var(--dim)}.spec-mini dd{margin:0;font-size:12px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
 .caps{list-style:none;display:flex;flex-wrap:wrap;gap:.25rem;margin:.5rem 0 0;padding:0}
 .caps li{border:1px solid var(--line);border-radius:999px;padding:.1rem .4rem;font-size:10px;font-weight:600;color:var(--dim)}
-.price-zone{margin-top:auto;padding-top:.75rem}
+.price-zone{padding-top:.5rem}.card-foot{margin-top:auto}
 .strike{font-size:12px;color:var(--dim);margin:0}.strike s{font-variant-numeric:tabular-nums}
 .main-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem;margin:0}
 .main-price .pct{font-size:1.15rem;font-weight:800;color:var(--red)}
@@ -82,7 +93,7 @@ select{border:1px solid var(--line);border-radius:999px;background:var(--surface
 .buy-hot{display:flex;flex-wrap:wrap;gap:.15rem .5rem;align-items:center;border-radius:.75rem;background:var(--red);color:#fff;font-weight:800;text-decoration:none;padding:.5rem .65rem;font-size:12px}
 .buy-hot .title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
 .buy-shops{display:grid;gap:.4rem}
-.buy-shops.large{grid-template-columns:1fr 1fr}
+@media(min-width:640px){.buy-shops.large{grid-template-columns:repeat(3,1fr)}}
 .shop{border:1px solid var(--line);border-radius:.75rem;padding:.5rem .75rem;text-decoration:none;display:block;text-align:left}
 .shop.lowest{border-color:var(--accent);background:var(--banner)}
 .shop.disabled{opacity:.5}
@@ -148,84 +159,1527 @@ table.compare .c-brand{display:block;margin-top:.4rem;font-size:11px;font-weight
 table.compare .c-model{display:block;font-weight:800;line-height:1.3}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
-</head>
 <body>
 <header>
   <div class="wrap">
     <div class="head-top">
-      <p class="logo">로봇청소기<span>DB</span></p>
-      <nav aria-label="주요 메뉴">
+      <p class="logo"><span id="logo-text" style="color:inherit">로봇청소기</span><span>DB</span></p>
+      <nav aria-label="주요 메뉴" id="main-nav">
         <button type="button" id="nav-hotdeal">핫딜</button>
         <button type="button" id="nav-compare" disabled>사양비교</button>
+        <select id="nav-lang" class="lang" aria-label="Language / 언어 / 言語 / 语言"><option value="ko">한국어</option><option value="en">EN</option><option value="ja">日本語</option><option value="zh">中文</option></select>
       </nav>
     </div>
     <div class="search">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <label class="sr-only" for="search-name">모델 검색</label>
+      <label class="sr-only" for="search-name" id="search-label">모델 검색</label>
       <input id="search-name" type="search" placeholder="모델명을 검색해 보십시오  예: S10, 디봇, 스팀">
     </div>
   </div>
 </header>
 <main class="wrap">
   <div id="notice"></div>
-  <section class="banner" aria-label="안내">
+  <section class="banner" aria-label="안내" id="banner">
     <h1 id="banner-title">로봇청소기, 스펙부터 가격까지 한 번에 비교</h1>
-    <p>제조사 공식 홈페이지로 검증한 스펙과 쿠팡·네이버 가격을 모델별로 모았습니다.</p>
+    <p id="banner-sub">제조사 공식 홈페이지로 검증한 스펙과 쿠팡·네이버·알리 가격을 모델별로 모았습니다.</p>
     <dl class="stats" id="stats"></dl>
   </section>
-  <section aria-label="브랜드 선택"><div class="brands" id="brands"></div></section>
+  <p class="disclosure" id="disclosure" style="padding-top:.75rem"></p>
+  <section aria-label="브랜드 선택" id="brands-section"><div class="brands" id="brands"></div></section>
   <div id="hotdeals"></div>
   <div class="toolbar">
     <p class="count" id="count"></p>
     <div class="right">
       <button type="button" class="filter-btn" id="filter-toggle" aria-expanded="false">필터</button>
-      <label><span class="sr-only">정렬</span>
+      <label><span class="sr-only" id="sort-label">정렬</span>
         <select id="sort" aria-label="정렬"></select>
       </label>
     </div>
   </div>
   <div id="filters"></div>
-  <section aria-label="모델 목록">
+  <section aria-label="모델 목록" id="list-section">
     <div id="grid"></div>
     <div id="pagination"></div>
-    <p class="disclosure">쿠팡·네이버 버튼은 쿠팡 파트너스 및 네이버 쇼핑 커넥트 활동의 일환으로, 구매 시 일정액의 수수료를 제공받을 수 있습니다. 표시 가격은 확인일 기준이라 실제 판매가와 다를 수 있습니다.</p>
   </section>
   <div id="latest"></div>
-  <section class="guide" aria-label="스펙 읽는 법">
-    <h2>스펙 읽는 법</h2>
-    <p>스펙은 제조사 공식 홈페이지와 대조해 검증했습니다(카드의 공식 검증 표시). 공식 한국 페이지가 없는 모델은 그렇게 표시했습니다. 본체 높이는 라이다 수납 시 최소 높이, 로보락 사용시간은 공식 저소음 모드 기준입니다. 흡입력 Pa는 제조사 실험실 수치라 브랜드끼리 그대로 비교하기 어렵고, 삼성·LG는 W로 표기해 Pa 순위에서 제외했습니다. AI 장애물회피는 AI 사물인식만 해당합니다(구조광 회피 제외).</p>
+  <section class="guide" aria-label="스펙 읽는 법" id="guide">
+    <h2 id="guide-title">스펙 읽는 법</h2>
+    <p id="guide-body"></p>
   </section>
 </main>
 <div id="tray"></div>
 <div id="modal-root"></div>
+
 <script>
 "use strict";
-const SORTS=[["release","출시일순"],["suction","흡입력순"],["lowest","쿠팡·네이버 최저가순"],["priceAsc","출시가격 낮은순"],["priceDesc","출시가격 높은순"],["height","본체 낮은순"],["runtime","사용시간순"],["threshold","문턱 높은순"],["name","이름순"]];
-const DOCK_FILTERS=[["autoEmpty","자동 먼지비움"],["hotWash","온수 걸레세척"],["heatedDry","열풍·온풍 건조"],["steam","스팀 살균"],["plumbing","직배수(급배수)형"],["aiAvoid","AI 장애물회피"]];
+/* ---- i18n: Korean/English display layer (mirrors client/src/i18n.ts) ---- */
+const FEATURE_EN = {
+  "100℃ 고온 도크 세척의 중급기": "Mid-range model with 100°C hot dock washing",
+  "110℃ 스팀으로 닦는 쓰리스핀 신모델": "New 3Spin model that mops with 110°C steam",
+  "25,000Pa와 100℃ 세척을 갖춘 회전 패드 상위형": "Upper-tier spinning-pad model with 25,000Pa and 100°C washing",
+  "30,000Pa에 27cm 롤러를 단 T 시리즈 최상위": "Top T-series model with 30,000Pa and a 27cm roller mop",
+  "39만원대 신형 올인원": "New all-in-one in the ₩390,000 range",
+  "3분 고속충전 PowerBoost 롤러형": "Roller model with 3-minute PowerBoost fast charging",
+  "50만원대 올인원 스테이션 가성비형": "Value all-in-one station model in the ₩500,000 range",
+  "60℃ 온수로 실시간 자가세척하는 크롤러 플래그십": "Crawler flagship with real-time 60°C hot-water self-washing",
+  "60만원대 런칭가로 나온 가성비 올인원 신제품": "New value all-in-one launched in the ₩600,000 range",
+  "6cm 문턱을 넘는 듀얼 다리의 샤오미 최상위": "Xiaomi flagship with dual legs that climb 6cm thresholds",
+  "7.98cm 슬림 본체에 25,000Pa를 넣은 Qrevo 상위형": "Upper Qrevo with 25,000Pa in a slim 7.98cm body",
+  "7.98cm 초슬림 본체에 회전 물걸레를 단 S9 슬림형": "Slim S9 with spinning mops in an ultra-slim 7.98cm body",
+  "7.9cm 초슬림 본체의 올인원 모델": "All-in-one with an ultra-slim 7.9cm body",
+  "81mm 초슬림 본체에 흡입력을 25,000Pa로 강화": "Ultra-slim 81mm body with suction boosted to 25,000Pa",
+  "9cm 슬림 본체에 롤러와 4cm 문턱 등반": "Slim 9cm body with roller mop and 4cm threshold climbing",
+  "FlexiArm 엣지 청소와 도크 셀프세척을 갖춘 Qrevo 주력형": "Mainstream Qrevo with FlexiArm edge cleaning and dock self-washing",
+  "FlowWash 크롤러를 Freo 라인으로 내린 31,000Pa 모델": "31,000Pa model bringing the FlowWash crawler to the Freo line",
+  "Q8 중 유일하게 장애물회피와 물걸레 리프팅을 갖춘 모델": "The only Q8 with obstacle avoidance and mop lifting",
+  "Q8에 자동 먼지비움 도크를 더한 모델": "Q8 plus an auto-empty dock",
+  "Qrevo L에 온수세척·고흡입력을 더한 가성비 올인원": "Value all-in-one adding hot-water washing and stronger suction to the Qrevo L",
+  "S8 Pro에 자동 먼지비움 도크만 더한 모델": "S8 Pro plus an auto-empty dock",
+  "X50 Ultra의 저상 직배수 버전": "Low-profile plumbed version of the X50 Ultra",
+  "X50s Pro Ultra 본체의 저상 직배수형": "Low-profile plumbed version of the X50s Pro Ultra",
+  "j9+에 걸레 세척 도크를 더한 모델": "j9+ plus a mop-washing dock",
+  "걸레 3종을 스스로 갈아 끼우는 매트릭스 도크": "Matrix dock that swaps three mop types by itself",
+  "냉수세척·냉풍건조의 입문형 올인원": "Entry all-in-one with cold-water washing and cool-air drying",
+  "냉수세척으로 가격을 낮춘 Qrevo 보급형": "Budget Qrevo with cold-water washing to cut the price",
+  "도크에서 110℃ 스팀으로 물걸레를 관리하는 S10 최상위 모델": "Top S10 model; the dock treats mops with 110°C steam",
+  "둥근 큐브형 도크 디자인": "Rounded cube-shaped dock design",
+  "듀얼 러버 브러시를 처음 단 S8 기본형": "Base S8, first with dual rubber brushes",
+  "라이다 매핑을 단 휠리스 물걸레 전용기": "Wheel-less mop-only robot with LiDAR mapping",
+  "라이다 매핑의 입문형 흡입+물걸레 모델": "Entry vacuum-and-mop model with LiDAR mapping",
+  "라이다를 본체에 넣어 81mm 초슬림": "LiDAR built into the body for an ultra-slim 81mm profile",
+  "라이다를 접는 7.98cm 초슬림 본체": "Retracting LiDAR in an ultra-slim 7.98cm body",
+  "라이다와 200분 사용시간의 컴팩트 자동비움형": "Compact auto-empty model with LiDAR and 200-minute runtime",
+  "라이다와 자동비움을 갖춘 실속형": "Practical model with LiDAR and auto-empty",
+  "로보락 최초 롤러 물걸레 모델": "Roborock's first roller-mop model",
+  "롤러 물걸레를 중형 가격대로 내린 모델": "Roller mop brought down to a mid-range price",
+  "롤러 물걸레에 저상 직배수 도크를 단 모델": "Roller mop with a low-profile plumbed dock",
+  "롤러 실시간 세척의 에브리봇 최상위 올인원": "Everybot's top all-in-one with real-time roller washing",
+  "먼지를 본체 안에서 압축해 7주 보관": "Compresses dust inside the robot for 7 weeks of storage",
+  "먼지봉투 없는 사이클론 자동비움 플래그십": "Bagless cyclonic auto-empty flagship",
+  "물건을 집는 5축 OmniGrip 로봇팔 탑재 모델": "5-axis OmniGrip robotic arm that picks up objects",
+  "물걸레 자동탈부착과 확장암을 갖춘 올인원": "All-in-one with auto mop attach/detach and extension arm",
+  "물걸레가 본체 위로 접혀 카펫을 적시지 않음": "Mop folds up over the body so carpets stay dry",
+  "물통 관리 없이 자동 급수·배수되는 울트라 최상위 모델": "Top Ultra model with automatic water supply and drainage — no tank to manage",
+  "미니 스테이션의 구형 가성비 올인원": "Older value all-in-one with a mini station",
+  "본체와 스테이션 모두 100℃ 스팀": "100°C steam in both the robot and the station",
+  "블루라이트로 보이지 않는 먼지까지 스캔": "Blue light scans even invisible dust",
+  "세 개의 회전 걸레로 닦는 스테디셀러": "Steady seller that mops with three spinning pads",
+  "세 개의 회전 걸레로만 닦는 국산 물걸레 전용기": "Korean mop-only robot with three spinning pads",
+  "스팀 살균은 유지하고 센서를 줄인 일반형": "Standard model keeping steam sanitizing with fewer sensors",
+  "실시간 세척되는 오즈모 롤러 물걸레": "OZMO roller mop washed in real time",
+  "실시간으로 세척되는 롤러 물걸레 모델": "Roller-mop model washed in real time",
+  "얇은 본체로 구석을 닦는 엣지형 물걸레 전용기": "Edge-type mop-only robot; thin body reaches into corners",
+  "양방향 사이드 브러시와 물걸레 자동분리를 갖춘 신형 Qrevo": "New Qrevo with dual-direction side brush and auto mop detachment",
+  "오염도 감지 후 재청소하는 회전 걸레형": "Spinning-mop model that re-cleans dirty spots it detects",
+  "온수 순환 실시간 세척의 첫 크롤러형 모델": "First crawler model with circulating hot-water real-time washing",
+  "올인원 도크 없이 본체 성능에 집중한 보급형": "Budget model focused on the robot itself, no all-in-one dock",
+  "올인원타워 자동 세척·건조": "All-in-one tower with auto washing and drying",
+  "울트라급 성능에 AI 사물인식만 뺀 중간 등급": "Mid tier with Ultra-class performance minus AI object recognition",
+  "일반형 스팀 살균에 자동 급수·배수를 더한 모델": "Standard steam-sanitizing model plus automatic water supply and drainage",
+  "자동비움 스테이션만 더한 실속형": "Practical model with just an auto-empty station added",
+  "작은 본체의 입문형 흡입+물걸레 모델": "Small-body entry vacuum-and-mop model",
+  "접이식 다리로 문턱을 걸어 오름": "Folding legs step over thresholds",
+  "진동 걸레 면적·압력을 키운 최상위 모델": "Top model with a larger, higher-pressure vibrating mop",
+  "충전 도크만 있는 8cm 입문형": "8cm entry model with a charging dock only",
+  "카메라 없이 구조광으로 피하는 회전형 올인원": "Spinning all-in-one that avoids obstacles with structured light, no camera",
+  "카메라·음성비서를 뺀 S8 MaxV Ultra의 하위 플래그십": "Sub-flagship below the S8 MaxV Ultra, without camera or voice assistant",
+  "투명한 액체까지 인식하는 AI 액체인식": "AI liquid recognition that even detects clear liquids",
+  "평지 중심 가성비 올인원": "Value all-in-one best suited to flat floors",
+  "플러스 성능에 자동 급수·배수를 더해 물통 관리가 필요 없는 모델": "Plus performance with automatic water supply and drainage — no tank to manage",
+  "플렉시암 사이드브러시·사이드 물걸레": "FlexiArm side brush and side mop",
+  "확장 암으로 모서리까지 닦는 실속 올인원": "Practical all-in-one whose extension arm mops into corners",
+  "확장암 회전 걸레의 중급 올인원": "Mid-range all-in-one with extension-arm spinning mops",
+  "확장형 엣지 물걸레를 갖춘 균형형 올인원": "Balanced all-in-one with an extending edge mop",
+  "회전 걸레에 36,000Pa를 단 초슬림 플래그십": "Ultra-slim flagship with spinning mops and 36,000Pa",
+  "흡입 없이 회전 걸레로만 닦는 물걸레 전용기": "Mop-only robot with spinning pads and no suction",
+  "올인원 스테이션 가성비형": "Value all-in-one station model",
+  "알리익스프레스 핫딜 모델": "AliExpress hot-deal model",};
+const MODEL_EN = {
+  "Q11 프레스티지 AI 올인원": "Q11 Prestige AI All-in-One",
+  "Q13 프레스티지 AI 올인원": "Q13 Prestige AI All-in-One",
+  "Q7 PLUS 올인원": "Q7 PLUS All-in-One",
+  "Q9 PLUS AI 올인원": "Q9 PLUS AI All-in-One",
+  "디봇 T30 프로 옴니": "DEEBOT T30 Pro Omni",
+  "디봇 T50 Pro Omni": "DEEBOT T50 Pro Omni",
+  "디봇 T50S 프로 옴니": "DEEBOT T50S Pro Omni",
+  "디봇 T80 옴니": "DEEBOT T80 Omni",
+  "디봇 T90 프로 옴니": "DEEBOT T90 Pro Omni",
+  "디봇 X11 Pro Omni": "DEEBOT X11 Pro Omni",
+  "디봇 X11 옴니사이클론": "DEEBOT X11 OmniCyclone",
+  "디봇 X8 Pro Omni": "DEEBOT X8 Pro Omni",
+  "룸바 콤보 10 Max": "Roomba Combo 10 Max",
+  "룸바 콤보 j9+": "Roomba Combo j9+",
+  "비스포크 AI 스팀": "Bespoke AI Steam",
+  "비스포크 AI 스팀 울트라": "Bespoke AI Steam Ultra",
+  "비스포크 AI 스팀 울트라 자동 급배수": "Bespoke AI Steam Ultra Auto Water Supply & Drain",
+  "비스포크 AI 스팀 자동 급배수": "Bespoke AI Steam Auto Water Supply & Drain",
+  "비스포크 AI 스팀 플러스": "Bespoke AI Steam Plus",
+  "비스포크 AI 스팀 플러스 자동 급배수": "Bespoke AI Steam Plus Auto Water Supply & Drain",
+  "쓰리스핀 EVO TS402M": "3Spin EVO TS402M",
+  "쓰리스핀 PRO TS800": "3Spin PRO TS800",
+  "쓰리스핀 스팀 TS700": "3Spin Steam TS700",
+  "쓰리스핀 슬림 TS450": "3Spin Slim TS450",
+  "엣지2 RS350": "Edge 2 RS350",
+  "코드제로 AI 로보킹 올인원": "CordZero AI Roboking All-in-One",
+  "코드제로 오브제컬렉션 M9": "CordZero Objet Collection M9",
+  "코드제로 오브제컬렉션 R5": "CordZero Objet Collection R5",
+  "홈봇 AI 오브제컬렉션 로니": "HomeBot AI Objet Collection Roni",
+  "홈봇 오브제컬렉션 R7": "HomeBot Objet Collection R7",
+  "디봇 T30C 옴니": "DEEBOT T30C Omni",
+  "미지아 3C Plus": "Mijia 3C Plus",
+  "미지아 M40S": "Mijia M40S",};
+const TERM_MAP = [
+  // model / brand names
+  ["프레스티지", "Prestige"], ["오브제컬렉션", "Objet Collection"],
+  ["쓰리스핀", "3Spin"], ["코드제로", "CordZero"], ["비스포크", "Bespoke"],
+  ["로보킹", "Roboking"], ["옴니사이클론", "OmniCyclone"], ["올인원타워", "all-in-one tower"],
+  ["올인원", "All-in-One"], ["디봇", "DEEBOT"], ["홈봇", "HomeBot"], ["룸바", "Roomba"],
+  ["콤보", "Combo"], ["울트라", "Ultra"], ["플러스", "Plus"], ["슬림", "Slim"],
+  ["엣지2", "Edge 2"], ["로니", "Roni"], ["옴니", "Omni"], ["프로", "Pro"],
+  ["로보락", "Roborock"], ["에브리봇", "Everybot"], ["샤오미", "Xiaomi"],
+  ["에코백스", "Ecovacs"], ["나르왈", "Narwal"], ["드리미", "Dreame"],
+  ["삼성", "Samsung"], ["오즈모", "OZMO"], ["플렉시암", "FlexiArm"],
+  // plumbing / dock
+  ["자동 급수·배수", "auto water supply/drain"], ["자동급배수", "auto water supply/drain"],
+  ["자동 급배수", "auto water supply/drain"], ["급배수형", "plumbed type"],
+  ["급배수", "water supply/drain"], ["직배수형 선택", "plumbed version optional"],
+  ["직배수형 별도", "plumbed version sold separately"], ["직배수 키트 별매", "plumbing kit sold separately"],
+  ["직배수 키트 선택", "plumbing kit optional"], ["직배수 지원 표기", "plumbing support stated"],
+  ["직배수는 Master 별도", "plumbing on the separate Master version"],
+  ["직배수는 Master", "plumbing on the Master version"],
+  ["직배수형", "plumbed type"], ["직배수", "plumbed"],
+  ["히든스테이션", "Hidden Station"], ["물통형(프리스탠딩)", "tank type (freestanding)"],
+  ["프리스탠딩(물통형)", "freestanding (tank type)"], ["물통형", "tank type"],
+  ["백리스 사이클론 자동비움", "bagless cyclonic auto-empty"],
+  ["자동비움 없음(본체 압축 보관)", "no auto-empty (dust compressed in robot)"],
+  ["자동 먼지비움", "auto dust emptying"], ["자동비움", "auto-empty"],
+  ["세제 3칸 자동투입", "3-compartment auto detergent dosing"],
+  ["세제 자동투입 없음", "no auto detergent dosing"], ["세제 자동투입", "auto detergent dosing"],
+  ["세제투입 없음", "no detergent dosing"], ["세제는 직배수형만", "detergent on plumbed version only"],
+  ["세제투입", "detergent dosing"], ["세제", "detergent"],
+  ["온수세척", "hot-water wash"], ["온수 세척", "hot-water wash"],
+  ["고온세척", "high-temp wash"], ["고온 도크 세척", "hot dock washing"],
+  ["냉수세척", "cold-water wash"], ["냉수 세척", "cold-water wash"],
+  ["스팀 세척·살균", "steam wash & sanitize"], ["스팀살균", "steam sanitizing"],
+  ["스팀 살균", "steam sanitizing"], ["스팀 세척", "steam wash"],
+  ["열풍건조", "hot-air drying"], ["온풍건조", "warm-air drying"],
+  ["송풍건조", "fan drying"], ["냉풍건조", "cool-air drying"],
+  ["걸레 세척·건조 없음", "no mop washing/drying"], ["걸레 세척·건조", "mop washing/drying"],
+  ["물걸레 세척·건조", "mop washing/drying"], ["걸레 세척", "mop washing"],
+  ["도크 자동세척", "dock auto-washing"], ["도크 셀프세척", "dock self-washing"],
+  ["셀프세척", "self-washing"], ["자가세척", "self-washing"],
+  ["실시간 세척", "real-time washing"], ["실시간으로 세척", "washed in real time"],
+  ["순환 실시간 세척", "circulating real-time washing"],
+  ["자동물공급", "auto water supply"], ["자동급수", "auto water refill"],
+  ["물 자동보충", "auto water refill"], ["물보충", "water refill"],
+  ["자동 세척·건조", "auto washing/drying"], ["세척·건조 없음", "no washing/drying"],
+  ["세척·건조", "washing/drying"], ["세척", "washing"], ["건조", "drying"],
+  ["도크 정보 미확인", "dock details unconfirmed"], ["도크 없음 (충전 거치대 별도)", "no dock (charging stand sold separately)"],
+  ["도크 없음", "no dock"], ["충전 전용 도크", "charging-only dock"],
+  ["충전 거치대 + 걸레 건조", "charging stand + mop drying"],
+  ["충전 거치대만", "charging stand only"], ["충전 거치대", "charging stand"],
+  ["충전 도크만", "charging dock only"], ["충전 도크", "charging dock"],
+  ["충전대만 (타워 없음)", "charging base only (no tower)"],
+  ["스탠딩 충전기", "standing charger"], ["어댑터 충전", "adapter charging"],
+  ["자동비움 스테이션", "auto-empty station"], ["자동비움 타워", "auto-empty tower"],
+  ["스테이션", "station"], ["타워", "tower"], ["도크", "dock"],
+  ["최대 65일", "up to 65 days"], ["최대", "up to"],
+  ["공식 비교표는 60℃/45℃ 표기", "official comparison chart states 60°C/45°C"],
+  ["공식 FAQ 4cm 등반", "official FAQ: climbs 4cm"],
+  // mop
+  ["듀얼스핀 회전형", "dual-spin rotating"], ["듀얼 음파진동", "dual sonic vibration"],
+  ["음파진동", "sonic vibration"], ["듀얼 회전", "dual spinning"],
+  ["회전 듀얼", "dual spinning"], ["회전형 듀얼", "dual spinning"],
+  ["회전형 팝아웃 콤보", "spinning pop-out combo"], ["회전형 팝아웃", "spinning pop-out"],
+  ["회전형", "spinning"], ["회전 패드", "spinning pads"], ["회전 걸레", "spinning mop"],
+  ["회전 삼각 패드", "triangular spinning pads"], ["삼각 패드", "triangular pads"],
+  ["고정 패드 리트랙트", "fixed pad, retracting"],
+  ["고정 패드 · 카펫에서 본체 위로 리트랙트", "fixed pad · retracts up over the body on carpet"],
+  ["고정 패드", "fixed pad"], ["직진형 패드", "straight pad"],
+  ["크롤러", "crawler"], ["롤러 물걸레", "roller mop"], ["롤러", "roller"],
+  ["물걸레 자동분리", "auto mop detachment"], ["물걸레 자동탈부착", "auto mop attach/detach"],
+  ["자동탈부착", "auto attach/detach"], ["자동분리", "auto detachment"],
+  ["자동교체", "auto-swap"], ["보온 패드", "heated pads"],
+  ["확장암 모서리 청소", "extension-arm corner cleaning"], ["확장암", "extension arm"],
+  ["확장형 엣지 물걸레", "extending edge mop"], ["확장", "extension"],
+  ["모서리 패드", "corner pad"], ["모서리", "corners"], ["엣지 청소", "edge cleaning"],
+  ["엣지", "edge"], ["측면 회전 걸레", "side spinning mop"],
+  ["사이드브러시", "side brush"], ["사이드 물걸레", "side mop"],
+  ["양방향 사이드 브러시", "dual-direction side brush"],
+  ["리프팅 없음", "no lift"], ["리프팅", "lift"],
+  ["분당", "per minute"], ["회피", "avoidance"], ["회", " times"], ["개", ""], ["단계", " levels"],
+  ["패드 2장", "2 pads"], ["패드 2개", "2 pads"], ["패드 3개", "3 pads"],
+  ["패드 3종", "3 pad types"], ["걸레 3종", "3 mop types"],
+  ["패드", "pad"], ["걸레", "mop"], ["물걸레", "mop"],
+  ["본체 100℃ 무빙 스팀", "100°C moving steam on robot"],
+  ["휠리스 주행", "wheel-less drive"], ["하중", "downward pressure"],
+  ["스팀", "steam"], ["진동", "vibration"], ["회전", "spinning"],
+  // navigation
+  ["장애물회피 없음", "no obstacle avoidance"], ["장애물회피", "obstacle avoidance"],
+  ["장애물인식", "obstacle recognition"], ["장애물감지", "obstacle sensing"],
+  ["장애물", "obstacles"], ["사물인식 미지원", "object recognition not supported"],
+  ["AI 사물인식", "AI object recognition"], ["사물인식", "object recognition"],
+  ["AI 액체인식", "AI liquid recognition"], ["액체인식", "liquid recognition"],
+  ["AI 바닥인식", "AI floor recognition"], ["바닥인식", "floor recognition"],
+  ["구조광", "structured light"], ["적외선", "infrared"],
+  ["수납식", "retractable"], ["매립형", "built-in"], ["내장", "built-in"],
+  ["라이다 매핑", "LiDAR mapping"], ["라이다", "LiDAR"],
+  ["카메라 없음", "no camera"], ["카메라", "camera"],
+  ["듀얼아이", "dual-eye"], ["듀얼", "dual"], ["트리플", "triple"], ["3중", "triple"],
+  ["2줄 레이저", "dual-line laser"], ["2라인 레이저", "dual-line laser"],
+  ["레이저", "laser"], ["초음파", "ultrasonic"], ["센서", "sensors"],
+  ["낭떠러지 센서", "cliff sensors"], ["낙하 센서", "drop sensors"],
+  ["범퍼", "bumper"], ["딥러닝", "deep learning"], ["자이로", "gyro"],
+  ["밝음 감지 센서 (매핑 없음)", "brightness sensor (no mapping)"],
+  ["앱·지도 미지원", "no app/map support"], ["블루라이트 스캔", "blue-light scan"],
+  ["블루라이트", "blue light"], ["인식 표기", "recognition stated"],
+  ["종+ 인식", " types recognized"], ["종 인식", " types recognized"],
+  ["여종", "+ types"], ["종", " types"], ["약", "approx. "],
+  ["인식", "recognition"], ["감지", "sensing"],
+  // threshold / suction notes
+  ["이중 문턱 기준", "double-threshold basis"], ["이중 문턱", "double threshold"],
+  ["이중", "double"], ["단일/이중 구분 없음", "single/double not distinguished"],
+  ["계단형", "step-type"], ["연속", "consecutive"], ["문턱 등반", "threshold climbing"],
+  ["문턱", "threshold"], ["등반", "climbing"], ["다리", "legs"],
+  ["3mm 이상 장애물 미등반", "does not climb obstacles over 3mm"],
+  ["표기 엇갈림", "figures conflict"], ["공식 페이지 미표기", "not stated on official page"],
+  ["공식", "official"], ["병기", "also stated"], ["모터 최대 진공도", "motor max vacuum"],
+  ["제조사 미공개", "not disclosed by maker"], ["제조사 미표기", "not stated by maker"],
+  ["제조사", "manufacturer"], ["흡입 기능 없음 (물걸레 전용)", "no suction (mop only)"],
+  ["흡입 기능 없음", "no suction"], ["흡입", "suction"], ["미표기", "not stated"],
+  // price notes
+  ["공식스토어", "official store"], ["공식몰", "official mall"], ["공식가", "official price"],
+  ["표기가", "listed price"], ["정상가", "regular price"], ["소비자가", "consumer price"],
+  ["권장소비자가", "recommended retail price"], ["마케팅 가격", "marketing price"],
+  ["런칭 프로모션가", "launch promo price"], ["사전예약가", "pre-order price"],
+  ["판매처 정가 표기", "seller's stated list price"], ["판매가 표기", "stated selling price"],
+  ["판매가", "selling price"], ["최초출고가", "initial release price"],
+  ["출고가", "release price"], ["출시가", "launch price"], ["예정가", "planned price"],
+  ["기준가", "reference price"], ["정가 표기", "stated list price"], ["정가", "list price"],
+  ["최저가", "lowest price"], ["쿠팡가 기준", "based on Coupang price"],
+  ["쿠팡가", "Coupang price"], ["쿠팡", "Coupang"], ["네이버", "Naver"],
+  ["다나와 해외구매 표기", "Danawa overseas-purchase listing"],
+  ["다나와 물통형 표기가", "Danawa tank-type listed price"],
+  ["다나와 최저", "Danawa lowest"], ["다나와", "Danawa"], ["에누리", "Enuri"],
+  ["하이마트", "Hi-Mart"], ["국내 정식 유통·정가 미확인 (해외 모델)", "no official Korean distribution/list price (overseas model)"],
+  ["국내 정식 유통 미확인", "official Korean distribution unconfirmed"],
+  ["국내 정식 유통", "official Korean distribution"], ["해외 모델", "overseas model"],
+  ["해외구매", "overseas purchase"], ["구형·잔여재고 가능", "older model / remaining stock possible"],
+  ["잔여재고성 가격", "remaining-stock pricing"], ["잔여재고", "remaining stock"],
+  ["품절", "sold out"], ["갱신", "updated"], ["확인 글", "report checked"],
+  ["확인", "checked"], ["수집", "collected"], ["경", "approx."],
+  ["단품 기준가 (설치비 별도)", "unit-only reference price (installation extra)"],
+  ["단품 기준가", "unit-only reference price"], ["단품", "unit only"],
+  ["설치비 별도", "installation extra"], ["별매", "sold separately"], ["별도", "separate"],
+  ["오브제·히든스테이션 동일", "same for Objet / Hidden Station"],
+  ["코드별", "by model code"], ["물걸레 전용", "mop only"],
+  ["미확인", "unconfirmed"], ["선택", "optional"],
+  // misc
+  ["본체", "robot"], ["높이", "height"], ["무게", "weight"],
+  ["사용시간", "runtime"], ["배터리", "battery"], ["먼지통", "dustbin"],
+  ["먼지봉투", "dust bag"], ["먼지", "dust"], ["압축", "compression"],
+  ["보관", "storage"], ["카펫", "carpet"], ["고속충전", "fast charging"],
+  ["충전", "charging"], ["가성비", "value"], ["플래그십", "flagship"],
+  ["최상위", "top-tier"], ["상위형", "upper-tier"], ["중급기", "mid-range model"],
+  ["중급", "mid-range"], ["보급형", "budget model"], ["입문형", "entry model"],
+  ["실속형", "practical model"], ["일반형", "standard model"], ["신모델", "new model"],
+  ["신제품", "new product"], ["신형", "new model"], ["구형", "older model"],
+  ["모델", "model"], ["버전", "version"], ["디자인", "design"],
+  ["초슬림", "ultra-slim"], ["슬림형", "slim type"], ["저상", "low-profile"],
+  ["컴팩트", "compact"], ["미니", "mini"], ["균형형", "balanced"],
+  ["국산", "Korean-made"], ["기본형", "base model"], ["주력형", "mainstream model"],
+  ["등급", "tier"], ["성능", "performance"], ["집중", "focused"],
+  ["관리", "care"], ["필요 없는", "not needed"], ["없이", "without"],
+  ["더한", "added"], ["더해", "plus"], ["갖춘", "with"], ["탑재", "equipped"],
+  ["인식하는", "recognizing"], ["피하는", "avoiding"], ["닦는", "mopping"],
+  ["관리하는", "treating"], ["세척하는", "washing"], ["넘는", "climbing"],
+  ["접는", "retracting"], ["접혀", "folds"], ["적시지 않음", "does not wet"],
+  ["갈아 끼우는", "swapping"], ["스스로", "by itself"], ["집는", "picking up"],
+  ["걸어 오름", "steps over"], ["키운", "enlarged"], ["줄인", "reduced"],
+  ["뺀", "removed"], ["유지하고", "kept"], ["낮춘", "lowered"],
+  ["강화", "boosted"], ["내린", "brought down"], ["나온", "launched"],
+  ["처음 단", "first with"], ["처음", "first"], ["최초", "first"],
+  ["유일하게", "only"], ["중", "among"], ["모두", "both"],
+  ["까지", "up to"], ["이내", "within"], ["이상", "or more"],
+  ["회전 패드 2장", "2 spinning pads"], ["회전 패드 3개", "3 spinning pads"],
+  ["회전 패드 3종", "3 spinning pad types"], ["다나와 최저가", "Danawa lowest price"],
+  ["G마켓", "Gmarket"], ["LG몰", "LG Mall"], ["LiDAR 없음", "no LiDAR"],
+  ["없음", "none"], ["실시간", "real-time"], ["온수", "hot water"],
+  ["칩", "chip"], ["양방향", "dual-direction"], ["옵티컬", "optical"],
+  ["사물·액체인식", "object/liquid recognition"], ["사물", "object"],
+  ["표기", "stated"],
+  ["알리익스프레스 핫딜가", "AliExpress hot-deal price"], ["알리익스프레스", "AliExpress"],
+  ["핫딜", "hot deal"], ["미지아", "Mijia"], ["지원", "support"], ["원", " KRW"],];
+const BRAND_EN = {
+  ROBOROCK: "Roborock", DREAME: "Dreame", ECOVACS: "Ecovacs", SAMSUNG: "Samsung",
+  LG: "LG", NARWAL: "Narwal", XIAOMI: "Xiaomi", iROBOT: "iRobot", EVERYBOT: "Everybot",};
+const UI_JA = {
+  "판매가": "販売価格",
+  "쿠폰": "クーポン",
+  "코인": "コイン",
+  "카드": "カード",
+  "택배비": "送料",
+  "최종가": "最終価格",
+  "가격 내역": "価格内訳",
+  "무료": "無料",
+  "핫딜 판매가 (원)": "セール販売価格（ウォン）",
+  "쿠폰 할인 (원)": "クーポン割引（ウォン）",
+  "코인 할인 (원)": "コイン割引（ウォン）",
+  "카드 할인 (원)": "カード割引（ウォン）",
+  "택배비 (원)": "送料（ウォン）",
+  "가격 내역은 판매가 − 쿠폰 − 코인 − 카드 + 택배비 = 최종가로 표시됩니다. 모르는 항목은 비워 두면 미확인으로 표시됩니다.": "価格内訳は販売価格 − クーポン − コイン − カード + 送料 = 最終価格で表示されます。不明な項目は空欄にすると未確認と表示されます。",
+  "오늘 확인": "本日確認",
+  "어제 확인": "昨日確認",
+  "기간 미정": "期間未定",
+  "종료": "終了",
+  "오늘까지": "本日まで",
+  "이미 데이터가 있습니다.": "すでにデータがあります。",
+  "불러오기에 실패했습니다.": "読み込みに失敗しました。",
+  "모델을 삭제했습니다.": "モデルを削除しました。",
+  "삭제에 실패했습니다.": "削除に失敗しました。",
+  "비교는 최대 3개까지 가능합니다.": "比較は最大3モデルまでです。",
+  "로봇청소기": "ロボット掃除機",
+  "주요 메뉴": "メインメニュー",
+  "핫딜": "セール",
+  "사양비교": "スペック比較",
+  "모델 추가": "モデル追加",
+  "모델 검색": "モデル検索",
+  "모델명을 검색해 보십시오  예: S10, 디봇, 스팀": "モデル名を検索してください　例：S10、DEEBOT、スチーム",
+  "안내": "概要",
+  "로봇청소기, 스펙부터 가격까지 한 번에 비교": "ロボット掃除機、スペックから価格まで一括比較",
+  "제조사 공식 홈페이지로 검증한 스펙과 쿠팡·네이버·알리 가격을 모델별로 모았습니다.": "メーカー公式サイトで検証したスペックと、Coupang・Naver・AliExpressの価格をモデルごとにまとめました。",
+  "전체 모델": "全モデル",
+  "브랜드": "ブランド",
+  "공식 검증": "公式検証",
+  "구매 링크": "購入リンク",
+  "브랜드 선택": "ブランド選択",
+  "진행 중 핫딜": "開催中のセール",
+  "핫딜 보기": "セールを見る",
+  "모델": "モデル",
+  "번째": "",
+  "필터": "フィルター",
+  "정렬": "並び替え",
+  "상세 필터": "詳細フィルター",
+  "도크 기능": "ドック機能",
+  "물걸레 방식": "水拭き方式",
+  "가격·링크": "価格・リンク",
+  "쿠팡·네이버·알리 링크 있는 모델만": "Coupang・Naver・AliExpressリンクのあるモデルのみ",
+  "필터 모두 지우기": "フィルターをすべて解除",
+  "모델 목록": "モデル一覧",
+  "불러오는 중…": "読み込み中…",
+  "목록을 불러오지 못했습니다. 다시 열어 주십시오.": "一覧を読み込めませんでした。再度開いてください。",
+  "아직 등록된 모델이 없습니다.": "まだ登録されたモデルがありません。",
+  "조사한 모델 78개 불러오기": "調査済み78モデルを読み込む",
+  "조건에 맞는 모델이 없습니다.": "条件に合うモデルがありません。",
+  "검색·필터 초기화": "検索・フィルターをリセット",
+  "쿠팡·네이버·알리익스프레스 버튼은 쿠팡 파트너ス, 네이버 쇼핑 커넥트, 알리익스프레스 어필리에이트 활동의 일환으로, 구매 시 일정액의 수수료를 제공받을 수 있습니다. 표시 가격은 확인일 기준이라 실제 판매가와 다를 수 있습니다.": "",
+  "최근 출시 모델": "最近発売のモデル",
+  "출시": "発売",
+  "출시가 미확인": "発売価格未確認",
+  "스펙 읽는 법": "スペックの読み方",
+  "비교": "比較",
+  "비우기": "クリア",
+  "사양비교 보기": "スペック比較を見る",
+  "페이지": "ページ",
+  "이전": "前へ",
+  "다음": "次へ",
+  "공식 페이지 없음": "公式ページなし",
+  "자동비움": "自動ゴミ収集",
+  "온수세척": "温水洗浄",
+  "열풍건조": "温風乾燥",
+  "스팀살균": "スチーム除菌",
+  "직배수형": "給排水接続型",
+  "AI회피": "AI回避",
+  "문턱 4cm+": "段差4cm+",
+  "슬림 8.1cm-": "薄型8.1cm以下",
+  "최저가": "最安値",
+  "참고가": "参考価格",
+  "출시가": "発売価格",
+  "할인": "割引",
+  "✓ 비교 중": "✓ 比較中",
+  "+ 비교": "+ 比較",
+  "출시 미확인": "発売時期未確認",
+  "흡입력": "吸引力",
+  "높이": "高さ",
+  "문턱": "段差",
+  "사용시간": "稼働時間",
+  "분": "分",
+  "기능 요약": "機能概要",
+  "가격 미확인": "価格未確認",
+  "링크·가격 수정": "リンク・価格を編集",
+  "링크 등록": "リンク登録",
+  "쿠팡": "Coupang",
+  "네이버": "Naver",
+  "알리": "AliExpress",
+  "최저": "最安",
+  "가격 확인": "価格を確認",
+  "링크 준비 중": "リンク準備中",
+  "링크 등록됨": "リンク登録済み",
+  "발급 링크 등록 예정": "発行リンク登録予定",
+  "준비 중": "準備中",
+  "닫기": "閉じる",
+  "미확인": "未確認",
+  "링크에서 확인": "リンクで確認",
+  "없음": "なし",
+  "공식 한국 페이지 없음 — 비공식 자료 기준": "韓国公式ページなし — 非公式資料基準",
+  "쿠팡·네이버·알리 최저가": "Coupang・Naver・AliExpress最安値",
+  "상세 스펙": "詳細スペック",
+  "공식 출처": "公式出典",
+  "비공식 출처": "非公式出典",
+  "스펙 수정": "スペック編集",
+  "삭제 중…": "削除中…",
+  "정말 삭제": "本当に削除",
+  "취소": "キャンセル",
+  "삭제": "削除",
+  "항목": "項目",
+  "흡입력 Pa는 제조사 실험실 수치입니다. W 표기(삼성·LG)와 직접 비교하지 마십시오.": "吸引力Paはメーカー実験室の数値です。W表記（Samsung・LG）と直接比較しないでください。",
+  "스펙을 수정했습니다.": "スペックを修正しました。",
+  "모델을 추가했습니다.": "モデルを追加しました。",
+  "저장에 실패했습니다. 숫자 칸에 숫자가 아닌 값이 있는지 확인해 주십시오.": "保存に失敗しました。数字欄に数字以外が入っていないか確認してください。",
+  "브랜드와 모델명은 꼭 입력해 주십시오.": "ブランドとモデル名は必須です。",
+  "브랜드 *": "ブランド *",
+  "브랜드 영문": "ブランド（英語）",
+  "모델명 *": "モデル名 *",
+  "출시 (예: 2026.04)": "発売（例：2026.04）",
+  "출시가격 (원)": "発売価格（ウォン）",
+  "참고가격 (원)": "参考価格（ウォン）",
+  "참고가격 메모 (정가·최저가 등)": "参考価格メモ（定価・最安値など）",
+  "흡입력 Pa": "吸引力 Pa",
+  "흡입력 메모 (W 표기 등)": "吸引力メモ（W表記など）",
+  "배터리 mAh": "バッテリー mAh",
+  "사용시간 분": "稼働時間（分）",
+  "먼지통 ml": "ダストボックス ml",
+  "본체 높이 cm": "本体高さ cm",
+  "문턱 cm": "段差 cm",
+  "문턱 메모": "段差メモ",
+  "내비게이션·장애물회피": "ナビゲーション・障害物回避",
+  "본체 크기": "本体サイズ",
+  "도크 크기": "ドックサイズ",
+  "무게 kg": "重量 kg",
+  "공식 출처 URL": "公式出典URL",
+  "공식 검증일 (예: 2026-12-23, 비우면 공식 페이지 없음)": "公式検証日（例：2026-12-23、空欄＝公式ページなし）",
+  "특징 한 줄": "特徴ひとこと",
+  "구매 링크 · 가격비교 (쿠팡 파트너스 / 네이버 쇼핑 커넥트 / 알리익스프레스 어필리에이트)": "購入リンク・価格比較（Coupangパートナーズ / Naverショッピングコネクト / AliExpressアフィリエイト）",
+  "발급받은 링크를 붙여 넣으면 카드에 구매 버튼이 생깁니다. 확인일을 비우면 오늘 날짜로 저장됩니다.": "発行されたリンクを貼り付けるとカードに購入ボタンが表示されます。確認日を空欄にすると本日の日付で保存されます。",
+  "쿠팡 가격 (원)": "Coupang価格（ウォン）",
+  "쿠팡 확인일 (예: 2026-12-23)": "Coupang確認日（例：2026-12-23）",
+  "쿠팡 파트너스 링크": "Coupangパートナーズリンク",
+  "네이버 가격 (원)": "Naver価格（ウォン）",
+  "네이버 확인일 (예: 2026-12-23)": "Naver確認日（例：2026-12-23）",
+  "네이버 쇼핑 커넥트 링크": "Naverショッピングコネクトリンク",
+  "알리 가격 (원)": "AliExpress価格（ウォン）",
+  "알리 확인일 (예: 2026-12-23)": "AliExpress確認日（例：2026-12-23）",
+  "알리익스프레스 어필리에이트 링크": "AliExpressアフィリエイトリンク",
+  "핫딜 (뜨면 이 모델에 붙이기)": "セール（出たらこのモデルに紐付け）",
+  "링크와 종료일을 넣으면 상단 핫딜 목록과 카드에 배지가 표시됩니다. 종료일이 지나면 자동으로 종료로 표시됩니다.": "リンクと終了日を入れると上部のセール一覧とカードにバッジが表示されます。終了日を過ぎると自動で終了と表示されます。",
+  "핫딜 제목": "セールタイトル",
+  "판매처 (쿠팡/네이버 등)": "販売店（Coupang/Naverなど）",
+  "핫딜 가격 (원)": "セール価格（ウォン）",
+  "핫딜 종료일 (예: 2026-12-31)": "セール終了日（例：2026-12-31）",
+  "핫딜 링크": "セールリンク",
+  "기능 체크": "機能チェック",
+  "저장 중…": "保存中…",
+  "저장": "保存",
+  "출시일순": "発売日順",
+  "흡입력순": "吸引力順",
+  "쿠팡·네이버·알리 최저가순": "Coupang・Naver・AliExpress最安値順",
+  "출시가격 낮은순": "発売価格の安い順",
+  "출시가격 높은순": "発売価格の高い順",
+  "본체 낮은순": "本体の低い順",
+  "사용시간순": "稼働時間順",
+  "문턱 높은순": "段差の高い順",
+  "이름순": "名前順",
+  "자동 먼지비움": "自動ゴミ収集",
+  "온수 걸레세척": "温水モップ洗浄",
+  "열풍·온풍 건조": "熱風・温風乾燥",
+  "스팀 살균": "スチーム除菌",
+  "직배수(급배수)형": "給排水接続型",
+  "AI 장애물회피": "AI障害物回避",
+  "출시가격": "発売価格",
+  "참고가격": "参考価格",
+  "쿠팡가": "Coupang価格",
+  "네이버가": "Naver価格",
+  "알리가": "AliExpress価格",
+  "배터리 / 사용시간": "バッテリー / 稼働時間",
+  "먼지통": "ダストボックス",
+  "물걸레": "水拭きモップ",
+  "내비게이션·회피": "ナビゲーション・回避",
+  "도크": "ドック",
+  "문턱 넘기": "段差乗り越え",
+  "본체 높이 / 무게": "本体高さ / 重量",
+  "특징": "特徴",
+  "로봇청소기 개략도": "ロボット掃除機の模式図",
+  "실제 제품 사진": "製品写真",
+  "출시가 ": "発売価格 ",
+  "로봇청소기 DB — 스펙·가격 비교": "ロボット掃除機DB — スペック・価格比較",
+  "제조사 공식 홈페이지로 검증한 로봇청소기 스펙과 쿠팡·네이버·알리 가격을 모델별로 비교합니다.": "メーカー公式サイトで検証したロボット掃除機のスペックと、Coupang・Naver・AliExpressの価格をモデルごとに比較します。",
+  "전체 ": "全て ",
+  "핫딜만 보기": "セールのみ表示",
+  "목록을 불러오지 못했습니다. data.json이 같은 폴더에 있는지 확인해 주십시오.": "一覧を読み込めませんでした。data.jsonが同じフォルダにあるか確認してください。",
+  "쿠팡·네이버·알리익스프레스 버튼은 쿠팡 파트너스, 네이버 쇼핑 커넥트, 알리익스프레스 어필리에이트 활동의 일환으로, 구매 시 일정액의 수수료를 제공받을 수 있습니다. 표시 가격은 확인일 기준이라 실제 판매가와 다를 수 있습니다.": "Coupang・Naver・AliExpressのボタンは、Coupangパートナーズ、Naverショッピングコネクト、AliExpressアフィリエイト活動の一環であり、購入時に一定額の手数料を受け取る場合があります。表示価格は確認日時点のもので、実際の販売価格と異なる場合があります。",
+  "쿠팡 파트너스, 네이버 쇼핑 커넥트, 알리익스프레스 어필리에이트 활동의 일환으로 구매 시 일정액의 수수료를 제공받을 수 있습니다.": "Coupangパートナーズ、Naverショッピングコネクト、AliExpressアフィリエイト活動の一環であり、購入時に一定額の手数料を受け取る場合があります。",
+  "스펙은 제조사 공식 홈페이지와 대조해 검증했습니다(카드의 공식 검증 표시). 공식 한국 페이지가 없는 모델은 그렇게 표시했습니다. 본체 높이는 라이다 수납 시 최소 높이, 로보락 사용시간은 공식 저소음 모드 기준입니다. 흡입력 Pa는 제조사 실험실 수치라 브랜드끼리 그대로 비교하기 어렵고, 삼성·LG는 W로 표기해 Pa 순위에서 제외했습니다. AI 장애물회피는 AI 사물인식만 해당합니다(구조광 회피 제외).": "スペックはメーカー公式サイトと照合して検証しました（カードの公式検証表示）。韓国の公式ページがないモデルはそのように表示しています。本体高さはLiDAR収納時の最小高さ、Roborockの稼働時間は公式静音モード基準です。吸引力Paはメーカー実験室の数値のためブランド間でそのまま比較しにくく、Samsung・LGはW表記のためPa順位から除外しました。AI障害物回避はAI物体認識のみを指します（構造化光による回避は除く）。",
+};
+
+const UI_ZH = {
+  "판매가": "售价",
+  "쿠폰": "优惠券",
+  "코인": "金币",
+  "카드": "银行卡",
+  "택배비": "运费",
+  "최종가": "最终价",
+  "가격 내역": "价格明细",
+  "무료": "免费",
+  "핫딜 판매가 (원)": "特惠售价（韩元）",
+  "쿠폰 할인 (원)": "优惠券折扣（韩元）",
+  "코인 할인 (원)": "金币折扣（韩元）",
+  "카드 할인 (원)": "银行卡折扣（韩元）",
+  "택배비 (원)": "运费（韩元）",
+  "가격 내역은 판매가 − 쿠폰 − 코인 − 카드 + 택배비 = 최종가로 표시됩니다. 모르는 항목은 비워 두면 미확인으로 표시됩니다.": "价格明细按售价 − 优惠券 − 金币 − 银行卡 + 运费 = 最终价显示。未知项目留空则显示为未知。",
+  "오늘 확인": "今日确认",
+  "어제 확인": "昨日确认",
+  "기간 미정": "期限未定",
+  "종료": "已结束",
+  "오늘까지": "截至今日",
+  "이미 데이터가 있습니다.": "已有数据。",
+  "불러오기에 실패했습니다.": "加载失败。",
+  "모델을 삭제했습니다.": "已删除该型号。",
+  "삭제에 실패했습니다.": "删除失败。",
+  "비교는 최대 3개까지 가능합니다.": "最多可比较3个型号。",
+  "로봇청소기": "扫地机器人",
+  "주요 메뉴": "主菜单",
+  "핫딜": "特惠",
+  "사양비교": "规格比较",
+  "모델 추가": "添加型号",
+  "모델 검색": "搜索型号",
+  "모델명을 검색해 보십시오  예: S10, 디봇, 스팀": "搜索型号　例如：S10、DEEBOT、蒸汽",
+  "안내": "概览",
+  "로봇청소기, 스펙부터 가격까지 한 번에 비교": "扫地机器人，规格与价格一站式比较",
+  "제조사 공식 홈페이지로 검증한 스펙과 쿠팡·네이버·알리 가격을 모델별로 모았습니다.": "汇总了经制造商官方网站验证的规格，以及各型号在 Coupang、Naver、AliExpress 的价格。",
+  "전체 모델": "全部型号",
+  "브랜드": "品牌",
+  "공식 검증": "官方验证",
+  "구매 링크": "购买链接",
+  "브랜드 선택": "选择品牌",
+  "진행 중 핫딜": "进行中的特惠",
+  "핫딜 보기": "查看特惠",
+  "모델": "个型号",
+  "번째": "",
+  "필터": "筛选",
+  "정렬": "排序",
+  "상세 필터": "详细筛选",
+  "도크 기능": "基站功能",
+  "물걸레 방식": "拖布方式",
+  "가격·링크": "价格·链接",
+  "쿠팡·네이버·알리 링크 있는 모델만": "仅显示有 Coupang/Naver/AliExpress 链接的型号",
+  "필터 모두 지우기": "清除全部筛选",
+  "모델 목록": "型号列表",
+  "불러오는 중…": "加载中…",
+  "목록을 불러오지 못했습니다. 다시 열어 주십시오.": "无法加载列表，请重新打开。",
+  "아직 등록된 모델이 없습니다.": "尚未登记任何型号。",
+  "조사한 모델 78개 불러오기": "加载已调查的78个型号",
+  "조건에 맞는 모델이 없습니다.": "没有符合条件的型号。",
+  "검색·필터 초기화": "重置搜索与筛选",
+  "쿠팡·네이버·알리익스프레스 버튼은 쿠팡 파트너ス, 네이버 쇼핑 커넥트, 알리익스프레스 어필리에이트 활동의 일환으로, 구매 시 일정액의 수수료를 제공받을 수 있습니다. 표시 가격은 확인일 기준이라 실제 판매가와 다를 수 있습니다.": "",
+  "최근 출시 모델": "最新发布型号",
+  "출시": "发布",
+  "출시가 미확인": "发布价未知",
+  "스펙 읽는 법": "规格说明",
+  "비교": "比较",
+  "비우기": "清空",
+  "사양비교 보기": "查看规格比较",
+  "페이지": "页码",
+  "이전": "上一页",
+  "다음": "下一页",
+  "공식 페이지 없음": "无官方页面",
+  "자동비움": "自动集尘",
+  "온수세척": "热水清洗",
+  "열풍건조": "热风烘干",
+  "스팀살균": "蒸汽杀菌",
+  "직배수형": "自动上下水型",
+  "AI회피": "AI避障",
+  "문턱 4cm+": "越障4cm+",
+  "슬림 8.1cm-": "超薄≤8.1cm",
+  "최저가": "最低价",
+  "참고가": "参考价",
+  "출시가": "发布价",
+  "할인": "折扣",
+  "✓ 비교 중": "✓ 比较中",
+  "+ 비교": "+ 比较",
+  "출시 미확인": "发布时间未知",
+  "흡입력": "吸力",
+  "높이": "高度",
+  "문턱": "越障高度",
+  "사용시간": "续航时间",
+  "분": "分钟",
+  "기능 요약": "功能概要",
+  "가격 미확인": "价格未知",
+  "링크·가격 수정": "编辑链接/价格",
+  "링크 등록": "登记链接",
+  "쿠팡": "Coupang",
+  "네이버": "Naver",
+  "알리": "AliExpress",
+  "최저": "最低",
+  "가격 확인": "查看价格",
+  "링크 준비 중": "链接准备中",
+  "링크 등록됨": "链接已登记",
+  "발급 링크 등록 예정": "待登记推广链接",
+  "준비 중": "准备中",
+  "닫기": "关闭",
+  "미확인": "未知",
+  "링크에서 확인": "通过链接查看",
+  "없음": "无",
+  "공식 한국 페이지 없음 — 비공식 자료 기준": "无韩国官方页面 — 基于非官方资料",
+  "쿠팡·네이버·알리 최저가": "Coupang/Naver/AliExpress最低价",
+  "상세 스펙": "详细规格",
+  "공식 출처": "官方来源",
+  "비공식 출처": "非官方来源",
+  "스펙 수정": "编辑规格",
+  "삭제 중…": "删除中…",
+  "정말 삭제": "确认删除",
+  "취소": "取消",
+  "삭제": "删除",
+  "항목": "项目",
+  "흡입력 Pa는 제조사 실험실 수치입니다. W 표기(삼성·LG)와 직접 비교하지 마십시오.": "吸力Pa为制造商实验室数值，请勿与W标示（三星·LG）直接比较。",
+  "스펙을 수정했습니다.": "已修改规格。",
+  "모델을 추가했습니다.": "已添加型号。",
+  "저장에 실패했습니다. 숫자 칸에 숫자가 아닌 값이 있는지 확인해 주십시오.": "保存失败，请检查数字栏中是否有非数字内容。",
+  "브랜드와 모델명은 꼭 입력해 주십시오.": "品牌和型号名称为必填项。",
+  "브랜드 *": "品牌 *",
+  "브랜드 영문": "品牌（英文）",
+  "모델명 *": "型号名称 *",
+  "출시 (예: 2026.04)": "发布（例：2026.04）",
+  "출시가격 (원)": "发布价（韩元）",
+  "참고가격 (원)": "参考价（韩元）",
+  "참고가격 메모 (정가·최저가 등)": "参考价备注（定价·最低价等）",
+  "흡입력 Pa": "吸力 Pa",
+  "흡입력 메모 (W 표기 등)": "吸力备注（W标示等）",
+  "배터리 mAh": "电池 mAh",
+  "사용시간 분": "续航（分钟）",
+  "먼지통 ml": "尘盒 ml",
+  "본체 높이 cm": "机身高度 cm",
+  "문턱 cm": "越障 cm",
+  "문턱 메모": "越障备注",
+  "내비게이션·장애물회피": "导航·避障",
+  "본체 크기": "机身尺寸",
+  "도크 크기": "基站尺寸",
+  "무게 kg": "重量 kg",
+  "공식 출처 URL": "官方来源URL",
+  "공식 검증일 (예: 2026-12-23, 비우면 공식 페이지 없음)": "官方验证日期（例：2026-12-23，留空=无官方页面）",
+  "특징 한 줄": "一句话特点",
+  "구매 링크 · 가격비교 (쿠팡 파트너스 / 네이버 쇼핑 커넥트 / 알리익스프레스 어필리에이트)": "购买链接·价格比较（Coupang Partners / Naver Shopping Connect / AliExpress 联盟）",
+  "발급받은 링크를 붙여 넣으면 카드에 구매 버튼이 생깁니다. 확인일을 비우면 오늘 날짜로 저장됩니다.": "粘贴已发放的链接后，卡片上会出现购买按钮。确认日期留空则保存为今日日期。",
+  "쿠팡 가격 (원)": "Coupang价格（韩元）",
+  "쿠팡 확인일 (예: 2026-12-23)": "Coupang确认日期（例：2026-12-23）",
+  "쿠팡 파트너스 링크": "Coupang Partners链接",
+  "네이버 가격 (원)": "Naver价格（韩元）",
+  "네이버 확인일 (예: 2026-12-23)": "Naver确认日期（例：2026-12-23）",
+  "네이버 쇼핑 커넥트 링크": "Naver Shopping Connect链接",
+  "알리 가격 (원)": "AliExpress价格（韩元）",
+  "알리 확인일 (예: 2026-12-23)": "AliExpress确认日期（例：2026-12-23）",
+  "알리익스프레스 어필리에이트 링크": "AliExpress联盟链接",
+  "핫딜 (뜨면 이 모델에 붙이기)": "特惠（出现时绑定到此型号）",
+  "링크와 종료일을 넣으면 상단 핫딜 목록과 카드에 배지가 표시됩니다. 종료일이 지나면 자동으로 종료로 표시됩니다.": "填写链接和结束日期后，顶部特惠列表和卡片上会显示标记。过期后自动显示为已结束。",
+  "핫딜 제목": "特惠标题",
+  "판매처 (쿠팡/네이버 등)": "销售平台（Coupang/Naver等）",
+  "핫딜 가격 (원)": "特惠价格（韩元）",
+  "핫딜 종료일 (예: 2026-12-31)": "特惠结束日期（例：2026-12-31）",
+  "핫딜 링크": "特惠链接",
+  "기능 체크": "功能选项",
+  "저장 중…": "保存中…",
+  "저장": "保存",
+  "출시일순": "按发布日期",
+  "흡입력순": "按吸力",
+  "쿠팡·네이버·알리 최저가순": "按Coupang/Naver/AliExpress最低价",
+  "출시가격 낮은순": "发布价从低到高",
+  "출시가격 높은순": "发布价从高到低",
+  "본체 낮은순": "机身高度从低到高",
+  "사용시간순": "按续航时间",
+  "문턱 높은순": "越障高度从高到低",
+  "이름순": "按名称",
+  "자동 먼지비움": "自动集尘",
+  "온수 걸레세척": "热水清洗拖布",
+  "열풍·온풍 건조": "热风/暖风烘干",
+  "스팀 살균": "蒸汽杀菌",
+  "직배수(급배수)형": "自动上下水型",
+  "AI 장애물회피": "AI避障",
+  "출시가격": "发布价",
+  "참고가격": "参考价",
+  "쿠팡가": "Coupang价格",
+  "네이버가": "Naver价格",
+  "알리가": "AliExpress价格",
+  "배터리 / 사용시간": "电池 / 续航",
+  "먼지통": "尘盒",
+  "물걸레": "拖布",
+  "내비게이션·회피": "导航·避障",
+  "도크": "基站",
+  "문턱 넘기": "越障",
+  "본체 높이 / 무게": "机身高度 / 重量",
+  "특징": "特点",
+  "로봇청소기 개략도": "扫地机器人示意图",
+  "실제 제품 사진": "产品照片",
+  "출시가 ": "发布价 ",
+  "로봇청소기 DB — 스펙·가격 비교": "扫地机器人DB — 规格·价格比较",
+  "제조사 공식 홈페이지로 검증한 로봇청소기 스펙과 쿠팡·네이버·알리 가격을 모델별로 비교합니다.": "比较经制造商官方网站验证的扫地机器人规格，以及各型号在 Coupang、Naver、AliExpress 的价格。",
+  "전체 ": "全部 ",
+  "핫딜만 보기": "仅看特惠",
+  "목록을 불러오지 못했습니다. data.json이 같은 폴더에 있는지 확인해 주십시오.": "无法加载列表，请确认 data.json 是否在同一文件夹中。",
+  "쿠팡·네이버·알리익스프레스 버튼은 쿠팡 파트너스, 네이버 쇼핑 커넥트, 알리익스프레스 어필리에이트 활동의 일환으로, 구매 시 일정액의 수수료를 제공받을 수 있습니다. 표시 가격은 확인일 기준이라 실제 판매가와 다를 수 있습니다.": "Coupang、Naver、AliExpress 按钮属于 Coupang Partners、Naver Shopping Connect、AliExpress 联盟活动的一部分，购买时可能获得一定金额的佣金。所示价格为确认日期时的价格，可能与实际售价不同。",
+  "쿠팡 파트너스, 네이버 쇼핑 커넥트, 알리익스프레스 어필리에이트 활동의 일환으로 구매 시 일정액의 수수료를 제공받을 수 있습니다.": "属于 Coupang Partners、Naver Shopping Connect、AliExpress 联盟活动的一部分，购买时可能获得一定金额的佣金。",
+  "스펙은 제조사 공식 홈페이지와 대조해 검증했습니다(카드의 공식 검증 표시). 공식 한국 페이지가 없는 모델은 그렇게 표시했습니다. 본체 높이는 라이다 수납 시 최소 높이, 로보락 사용시간은 공식 저소음 모드 기준입니다. 흡입력 Pa는 제조사 실험실 수치라 브랜드끼리 그대로 비교하기 어렵고, 삼성·LG는 W로 표기해 Pa 순위에서 제외했습니다. AI 장애물회피는 AI 사물인식만 해당합니다(구조광 회피 제외).": "规格已与制造商官方网站核对验证（见卡片上的官方验证标记）。没有韩国官方页面的型号已如此标注。机身高度为激光雷达收起时的最小高度，石头科技的续航以官方静音模式为准。吸力Pa为制造商实验室数值，品牌之间难以直接比较；三星、LG以W标示，故未纳入Pa排名。AI避障仅指AI物体识别（不含结构光避障）。",
+};
+
+const FEATURE_JA = {
+  "100℃ 고온 도크 세척의 중급기": "100℃高温ドック洗浄の中級モデル",
+  "110℃ 스팀으로 닦는 쓰리스핀 신모델": "110℃スチームで拭く3Spin新モデル",
+  "25,000Pa와 100℃ 세척을 갖춘 회전 패드 상위형": "25,000Paと100℃洗浄を備えた回転パッド上位モデル",
+  "30,000Pa에 27cm 롤러를 단 T 시리즈 최상위": "30,000Paに27cmローラーを搭載したTシリーズ最上位",
+  "39만원대 신형 올인원": "39万ウォン台の新型オールインワン",
+  "3분 고속충전 PowerBoost 롤러형": "3分急速充電PowerBoostローラーモデル",
+  "50만원대 올인원 스테이션 가성비형": "50万ウォン台オールインワンステーションのコスパモデル",
+  "60℃ 온수로 실시간 자가세척하는 크롤러 플래그십": "60℃温水でリアルタイム自己洗浄するクローラーフラッグシップ",
+  "60만원대 런칭가로 나온 가성비 올인원 신제품": "60万ウォン台の発売価格で登場したコスパオールインワン新製品",
+  "6cm 문턱을 넘는 듀얼 다리의 샤오미 최상위": "6cm段差を越えるデュアル脚のXiaomi最上位モデル",
+  "7.98cm 슬림 본체에 25,000Pa를 넣은 Qrevo 상위형": "7.98cm薄型本体に25,000Paを搭載したQrevo上位モデル",
+  "7.98cm 초슬림 본체에 회전 물걸레를 단 S9 슬림형": "7.98cm超薄型本体に回転モップを搭載したS9薄型モデル",
+  "7.9cm 초슬림 본체의 올인원 모델": "7.9cm超薄型本体のオールインワンモデル",
+  "81mm 초슬림 본체에 흡입력을 25,000Pa로 강화": "81mm超薄型本体で吸引力を25,000Paに強化",
+  "9cm 슬림 본체에 롤러와 4cm 문턱 등반": "9cm薄型本体にローラーと4cm段差登坂",
+  "FlexiArm 엣지 청소와 도크 셀프세척을 갖춘 Qrevo 주력형": "FlexiArmエッジ清掃とドック自己洗浄を備えたQrevo主力モデル",
+  "FlowWash 크롤러를 Freo 라인으로 내린 31,000Pa 모델": "FlowWashクローラーをFreoラインに下ろした31,000Paモデル",
+  "Q8 중 유일하게 장애물회피와 물걸레 리프팅을 갖춘 모델": "Q8の中で唯一、障害物回避とモップリフトを備えたモデル",
+  "Q8에 자동 먼지비움 도크를 더한 모델": "Q8に自動ゴミ収集ドックを加えたモデル",
+  "Qrevo L에 온수세척·고흡입력을 더한 가성비 올인원": "Qrevo Lに温水洗浄・高吸引力を加えたコスパオールインワン",
+  "S8 Pro에 자동 먼지비움 도크만 더한 모델": "S8 Proに自動ゴミ収集ドックだけを加えたモデル",
+  "X50 Ultra의 저상 직배수 버전": "X50 Ultraの低背給排水接続バージョン",
+  "X50s Pro Ultra 본체의 저상 직배수형": "X50s Pro Ultra本体の低背給排水接続型",
+  "j9+에 걸레 세척 도크를 더한 모델": "j9+にモップ洗浄ドックを加えたモデル",
+  "걸레 3종을 스스로 갈아 끼우는 매트릭스 도크": "モップ3種を自ら交換するマトリックスドック",
+  "냉수세척·냉풍건조의 입문형 올인원": "冷水洗浄・冷風乾燥の入門オールインワン",
+  "냉수세척으로 가격을 낮춘 Qrevo 보급형": "冷水洗浄で価格を下げたQrevo普及モデル",
+  "도크에서 110℃ 스팀으로 물걸레를 관리하는 S10 최상위 모델": "ドックで110℃スチームによりモップを管理するS10最上位モデル",
+  "둥근 큐브형 도크 디자인": "丸いキューブ型ドックデザイン",
+  "듀얼 러버 브러시를 처음 단 S8 기본형": "デュアルラバーブラシを初めて搭載したS8基本モデル",
+  "라이다 매핑을 단 휠리스 물걸레 전용기": "LiDARマッピング搭載のホイールレス水拭き専用機",
+  "라이다 매핑의 입문형 흡입+물걸레 모델": "LiDARマッピングの入門吸引＋水拭きモデル",
+  "라이다를 본체에 넣어 81mm 초슬림": "LiDARを本体に内蔵して81mm超薄型",
+  "라이다를 접는 7.98cm 초슬림 본체": "LiDARを折りたたむ7.98cm超薄型本体",
+  "라이다와 200분 사용시간의 컴팩트 자동비움형": "LiDARと200分稼働のコンパクト自動ゴミ収集モデル",
+  "라이다와 자동비움을 갖춘 실속형": "LiDARと自動ゴミ収集を備えた実用モデル",
+  "로보락 최초 롤러 물걸레 모델": "Roborock初のローラーモップモデル",
+  "롤러 물걸레를 중형 가격대로 내린 모델": "ローラーモップを中価格帯に下ろしたモデル",
+  "롤러 물걸레에 저상 직배수 도크를 단 모델": "ローラーモップに低背給排水接続ドックを搭載したモデル",
+  "롤러 실시간 세척의 에브리봇 최상위 올인원": "ローラーリアルタイム洗浄のEverybot最上位オールインワン",
+  "먼지를 본체 안에서 압축해 7주 보관": "ゴミを本体の中で圧縮して7週間保管",
+  "먼지봉투 없는 사이클론 자동비움 플래그십": "紙パック不要サイクロン自動ゴミ収集フラッグシップ",
+  "물건을 집는 5축 OmniGrip 로봇팔 탑재 모델": "物を掴む5軸OmniGripロボットアーム搭載モデル",
+  "물걸레 자동탈부착과 확장암을 갖춘 올인원": "モップ自動着脱と拡張アームを備えたオールインワン",
+  "물걸레가 본체 위로 접혀 카펫을 적시지 않음": "モップが本体上部へ折りたたまれカーペットを濡らさない",
+  "물통 관리 없이 자동 급수·배수되는 울트라 최상위 모델": "タンク管理不要で自動給水・排水するUltra最上位モデル",
+  "미니 스테이션의 구형 가성비 올인원": "ミニステーションの旧型コスパオールインワン",
+  "본체와 스테이션 모두 100℃ 스팀": "本体とステーション両方100℃スチーム",
+  "블루라이트로 보이지 않는 먼지까지 스캔": "ブルーライトで見えないゴミまでスキャン",
+  "세 개의 회전 걸레로 닦는 스테디셀러": "3つの回転モップで拭く定番モデル",
+  "세 개의 회전 걸레로만 닦는 국산 물걸레 전용기": "3つの回転モップのみで拭く韓国製水拭き専用機",
+  "스팀 살균은 유지하고 센서를 줄인 일반형": "スチーム除菌は維持しセンサーを減らした標準モデル",
+  "실시간 세척되는 오즈모 롤러 물걸레": "リアルタイム洗浄されるOZMOローラーモップ",
+  "실시간으로 세척되는 롤러 물걸레 모델": "リアルタイムで洗浄されるローラーモップモデル",
+  "얇은 본체로 구석을 닦는 엣지형 물걸레 전용기": "薄い本体で隅を拭くエッジ型水拭き専用機",
+  "양방향 사이드 브러시와 물걸레 자동분리를 갖춘 신형 Qrevo": "双方向サイドブラシとモップ自動分離を備えた新型Qrevo",
+  "오염도 감지 후 재청소하는 회전 걸레형": "汚れを感知して再清掃する回転モップモデル",
+  "온수 순환 실시간 세척의 첫 크롤러형 모델": "温水循環リアルタイム洗浄の初クローラー型モデル",
+  "올인원 도크 없이 본체 성능에 집중한 보급형": "オールインワンドックなしで本体性能に集中した普及モデル",
+  "올인원타워 자동 세척·건조": "オールインワンタワー自動洗浄・乾燥",
+  "울트라급 성능에 AI 사물인식만 뺀 중간 등급": "Ultra級性能からAI物体認識だけを除いた中間グレード",
+  "일반형 스팀 살균에 자동 급수·배수를 더한 모델": "標準モデルのスチーム除菌に自動給水・排水を加えたモデル",
+  "자동비움 스테이션만 더한 실속형": "自動ゴミ収集ステーションだけを加えた実用モデル",
+  "작은 본체의 입문형 흡입+물걸레 모델": "小さい本体の入門吸引＋水拭きモデル",
+  "접이식 다리로 문턱을 걸어 오름": "折りたたみ脚で段差を歩いて登る",
+  "진동 걸레 면적·압력을 키운 최상위 모델": "振動モップの面積・圧力を大きくした最上位モデル",
+  "충전 도크만 있는 8cm 입문형": "充電ドックのみの8cm入門モデル",
+  "카메라 없이 구조광으로 피하는 회전형 올인원": "カメラなしで構造化光により回避する回転式オールインワン",
+  "카메라·음성비서를 뺀 S8 MaxV Ultra의 하위 플래그십": "カメラ・音声アシスタントを除いたS8 MaxV Ultraの下位フラッグシップ",
+  "투명한 액체까지 인식하는 AI 액체인식": "透明な液体まで認識するAI液体認識",
+  "평지 중심 가성비 올인원": "平地中心のコスパオールインワン",
+  "플러스 성능에 자동 급수·배수를 더해 물통 관리가 필요 없는 모델": "Plus性能に自動給水・排水を加えタンク管理不要のモデル",
+  "플렉시암 사이드브러시·사이드 물걸레": "FlexiArmサイドブラシ・サイドモップ",
+  "확장 암으로 모서리까지 닦는 실속 올인원": "拡張アームで隅まで拭く実用オールインワン",
+  "확장암 회전 걸레의 중급 올인원": "拡張アーム回転モップの中級オールインワン",
+  "확장형 엣지 물걸레를 갖춘 균형형 올인원": "拡張式エッジモップを備えたバランス型オールインワン",
+  "회전 걸레에 36,000Pa를 단 초슬림 플래그십": "回転モップに36,000Paを搭載した超薄型フラッグシップ",
+  "흡입 없이 회전 걸레로만 닦는 물걸레 전용기": "吸引なしで回転モップのみで拭く水拭き専用機",
+  "올인원 스테이션 가성비형": "オールインワンステーションのコスパモデル",
+  "알리익스프레스 핫딜 모델": "AliExpressセールモデル",
+};
+
+const FEATURE_ZH = {
+  "100℃ 고온 도크 세척의 중급기": "100℃高温基站清洗的中端型号",
+  "110℃ 스팀으로 닦는 쓰리스핀 신모델": "以110℃蒸汽拖地的3Spin新型号",
+  "25,000Pa와 100℃ 세척을 갖춘 회전 패드 상위형": "配备25,000Pa与100℃清洗的旋转拖布高端型号",
+  "30,000Pa에 27cm 롤러를 단 T 시리즈 최상위": "30,000Pa配27cm滚筒的T系列顶级型号",
+  "39만원대 신형 올인원": "39万韩元级新型全能机",
+  "3분 고속충전 PowerBoost 롤러형": "3分钟快充PowerBoost滚筒型号",
+  "50만원대 올인원 스테이션 가성비형": "50万韩元级全能基站性价比型号",
+  "60℃ 온수로 실시간 자가세척하는 크롤러 플래그십": "以60℃热水实时自清洁的履带式旗舰",
+  "60만원대 런칭가로 나온 가성비 올인원 신제품": "以60万韩元级上市价推出的性价比全能新品",
+  "6cm 문턱을 넘는 듀얼 다리의 샤오미 최상위": "双支腿越过6cm门槛的小米顶级型号",
+  "7.98cm 슬림 본체에 25,000Pa를 넣은 Qrevo 상위형": "7.98cm薄机身搭载25,000Pa的Qrevo高端型号",
+  "7.98cm 초슬림 본체에 회전 물걸레를 단 S9 슬림형": "7.98cm超薄机身配旋转拖布的S9薄型款",
+  "7.9cm 초슬림 본체의 올인원 모델": "7.9cm超薄机身的全能型号",
+  "81mm 초슬림 본체에 흡입력을 25,000Pa로 강화": "81mm超薄机身，吸力增强至25,000Pa",
+  "9cm 슬림 본체에 롤러와 4cm 문턱 등반": "9cm薄机身配滚筒与4cm越障",
+  "FlexiArm 엣지 청소와 도크 셀프세척을 갖춘 Qrevo 주력형": "配备FlexiArm边角清洁与基站自清洁的Qrevo主力型号",
+  "FlowWash 크롤러를 Freo 라인으로 내린 31,000Pa 모델": "将FlowWash履带下放到Freo系列的31,000Pa型号",
+  "Q8 중 유일하게 장애물회피와 물걸레 리프팅을 갖춘 모델": "Q8中唯一配备避障与拖布抬升的型号",
+  "Q8에 자동 먼지비움 도크를 더한 모델": "在Q8基础上增加自动集尘基站的型号",
+  "Qrevo L에 온수세척·고흡입력을 더한 가성비 올인원": "在Qrevo L基础上增加热水清洗与高吸力的性价比全能机",
+  "S8 Pro에 자동 먼지비움 도크만 더한 모델": "在S8 Pro基础上仅增加自动集尘基站的型号",
+  "X50 Ultra의 저상 직배수 버전": "X50 Ultra的低矮自动上下水版",
+  "X50s Pro Ultra 본체의 저상 직배수형": "X50s Pro Ultra机身的低矮自动上下水型",
+  "j9+에 걸레 세척 도크를 더한 모델": "在j9+基础上增加拖布清洗基站的型号",
+  "걸레 3종을 스스로 갈아 끼우는 매트릭스 도크": "自动更换3种拖布的矩阵基站",
+  "냉수세척·냉풍건조의 입문형 올인원": "冷水清洗·冷风烘干的入门全能机",
+  "냉수세척으로 가격을 낮춘 Qrevo 보급형": "以冷水清洗降低价格的Qrevo入门型号",
+  "도크에서 110℃ 스팀으로 물걸레를 관리하는 S10 최상위 모델": "基站以110℃蒸汽维护拖布的S10顶级型号",
+  "둥근 큐브형 도크 디자인": "圆润立方体基站设计",
+  "듀얼 러버 브러시를 처음 단 S8 기본형": "首次搭载双橡胶刷的S8基本款",
+  "라이다 매핑을 단 휠리스 물걸레 전용기": "搭载激光雷达建图的无轮拖地专用机",
+  "라이다 매핑의 입문형 흡입+물걸레 모델": "激光雷达建图的入门吸拖型号",
+  "라이다를 본체에 넣어 81mm 초슬림": "激光雷达嵌入机身，81mm超薄",
+  "라이다를 접는 7.98cm 초슬림 본체": "激光雷达可收起的7.98cm超薄机身",
+  "라이다와 200분 사용시간의 컴팩트 자동비움형": "激光雷达与200分钟续航的紧凑自动集尘型号",
+  "라이다와 자동비움을 갖춘 실속형": "配备激光雷达与自动集尘的实用型号",
+  "로보락 최초 롤러 물걸레 모델": "石头科技首款滚筒拖布型号",
+  "롤러 물걸레를 중형 가격대로 내린 모델": "将滚筒拖布下放到中价位的型号",
+  "롤러 물걸레에 저상 직배수 도크를 단 모델": "滚筒拖布配低矮自动上下水基站的型号",
+  "롤러 실시간 세척의 에브리봇 최상위 올인원": "滚筒实时清洗的Everybot顶级全能机",
+  "먼지를 본체 안에서 압축해 7주 보관": "在机身内压缩灰尘存放7周",
+  "먼지봉투 없는 사이클론 자동비움 플래그십": "无尘袋旋风自动集尘旗舰",
+  "물건을 집는 5축 OmniGrip 로봇팔 탑재 모델": "搭载可抓取物品的5轴OmniGrip机械臂",
+  "물걸레 자동탈부착과 확장암을 갖춘 올인원": "配备拖布自动拆装与伸缩臂的全能机",
+  "물걸레가 본체 위로 접혀 카펫을 적시지 않음": "拖布折起至机身上方，不会弄湿地毯",
+  "물통 관리 없이 자동 급수·배수되는 울트라 최상위 모델": "无需管理水箱、自动上下水的Ultra顶级型号",
+  "미니 스테이션의 구형 가성비 올인원": "迷你基站的旧款性价比全能机",
+  "본체와 스테이션 모두 100℃ 스팀": "机身与基站均为100℃蒸汽",
+  "블루라이트로 보이지 않는 먼지까지 스캔": "以蓝光扫描肉眼看不见的灰尘",
+  "세 개의 회전 걸레로 닦는 스테디셀러": "以三个旋转拖布拖地的畅销款",
+  "세 개의 회전 걸레로만 닦는 국산 물걸레 전용기": "仅以三个旋转拖布拖地的韩国制造拖地专用机",
+  "스팀 살균은 유지하고 센서를 줄인 일반형": "保留蒸汽杀菌、减少传感器的标准型号",
+  "실시간 세척되는 오즈모 롤러 물걸레": "实时清洗的OZMO滚筒拖布",
+  "실시간으로 세척되는 롤러 물걸레 모델": "实时清洗的滚筒拖布型号",
+  "얇은 본체로 구석을 닦는 엣지형 물걸레 전용기": "以薄机身擦拭边角的边角型拖地专用机",
+  "양방향 사이드 브러시와 물걸레 자동분리를 갖춘 신형 Qrevo": "配备双向边刷与拖布自动分离的新型Qrevo",
+  "오염도 감지 후 재청소하는 회전 걸레형": "感知脏污后重新清洁的旋转拖布型号",
+  "온수 순환 실시간 세척의 첫 크롤러형 모델": "热水循环实时清洗的首款履带型号",
+  "올인원 도크 없이 본체 성능에 집중한 보급형": "无全能基站、专注机身性能的入门型号",
+  "올인원타워 자동 세척·건조": "全能基站自动清洗/烘干",
+  "울트라급 성능에 AI 사물인식만 뺀 중간 등급": "Ultra级性能仅去掉AI物体识别的中间等级",
+  "일반형 스팀 살균에 자동 급수·배수를 더한 모델": "在标准款蒸汽杀菌基础上增加自动上下水的型号",
+  "자동비움 스테이션만 더한 실속형": "仅增加自动集尘基站的实用型号",
+  "작은 본체의 입문형 흡입+물걸레 모델": "小机身入门吸拖型号",
+  "접이식 다리로 문턱을 걸어 오름": "以可折叠支腿步行越过门槛",
+  "진동 걸레 면적·압력을 키운 최상위 모델": "加大振动拖布面积与压力的顶级型号",
+  "충전 도크만 있는 8cm 입문형": "仅有充电基站的8cm入门型号",
+  "카메라 없이 구조광으로 피하는 회전형 올인원": "无摄像头、以结构光避障的旋转式全能机",
+  "카메라·음성비서를 뺀 S8 MaxV Ultra의 하위 플래그십": "去掉摄像头与语音助手的S8 MaxV Ultra次旗舰",
+  "투명한 액체까지 인식하는 AI 액체인식": "连透明液体也能识别的AI液体识别",
+  "평지 중심 가성비 올인원": "以平地为主的性价比全能机",
+  "플러스 성능에 자동 급수·배수를 더해 물통 관리가 필요 없는 모델": "Plus性能加自动上下水、无需管理水箱的型号",
+  "플렉시암 사이드브러시·사이드 물걸레": "FlexiArm边刷·侧边拖布",
+  "확장 암으로 모서리까지 닦는 실속 올인원": "以伸缩臂擦拭边角的实用全能机",
+  "확장암 회전 걸레의 중급 올인원": "伸缩臂旋转拖布的中端全能机",
+  "확장형 엣지 물걸레를 갖춘 균형형 올인원": "配备可伸展边角拖布的均衡型全能机",
+  "회전 걸레에 36,000Pa를 단 초슬림 플래그십": "旋转拖布配36,000Pa的超薄旗舰",
+  "흡입 없이 회전 걸레로만 닦는 물걸레 전용기": "无吸力、仅以旋转拖布拖地的专用机",
+  "올인원 스테이션 가성비형": "全能基站性价比型号",
+  "알리익스프레스 핫딜 모델": "AliExpress特惠型号",
+};
+
+const TERM_MAP_JA = [
+  ["프레스티지", "Prestige"], ["오브제컬렉션", "Objet Collection"],
+  ["쓰리스핀", "3Spin"], ["코드제로", "CordZero"],
+  ["비스포크", "Bespoke"], ["로보킹", "Roboking"],
+  ["옴니사이클론", "OmniCyclone"], ["올인원타워", "オールインワンタワー"],
+  ["올인원", "オールインワン"], ["디봇", "DEEBOT"],
+  ["홈봇", "HomeBot"], ["룸바", "Roomba"],
+  ["콤보", "Combo"], ["울트라", "Ultra"],
+  ["플러스", "Plus"], ["슬림", "Slim"],
+  ["엣지2", "Edge 2"], ["로니", "Roni"],
+  ["옴니", "Omni"], ["프로", "Pro"],
+  ["로보락", "Roborock"], ["에브리봇", "Everybot"],
+  ["샤오미", "Xiaomi"], ["에코백스", "Ecovacs"],
+  ["나르왈", "Narwal"], ["드리미", "Dreame"],
+  ["삼성", "Samsung"], ["오즈모", "OZMO"],
+  ["플렉시암", "FlexiArm"], ["자동 급수·배수", "自動給水・排水"],
+  ["자동급배수", "自動給排水"], ["자동 급배수", "自動給排水"],
+  ["급배수형", "給排水接続型"], ["급배수", "給排水"],
+  ["직배수형 선택", "給排水接続型は選択可"], ["직배수형 별도", "給排水接続型は別売り"],
+  ["직배수 키트 별매", "給排水キット別売り"], ["직배수 키트 선택", "給排水キット選択可"],
+  ["직배수 지원 표기", "給排水対応と表記"], ["직배수는 Master 별도", "給排水は別売りのMaster版"],
+  ["직배수는 Master", "給排水はMaster版"], ["직배수형", "給排水接続型"],
+  ["직배수", "給排水接続"], ["히든스테이션", "Hidden Station"],
+  ["물통형(프리스탠딩)", "タンク型（自立式）"], ["프리스탠딩(물통형)", "自立式（タンク型）"],
+  ["물통형", "タンク型"], ["백리스 사이클론 자동비움", "紙パック不要サイクロン自動ゴミ収集"],
+  ["자동비움 없음(본체 압축 보관)", "自動ゴミ収集なし（本体で圧縮保管）"], ["자동 먼지비움", "自動ゴミ収集"],
+  ["자동비움", "自動ゴミ収集"], ["세제 3칸 자동투입", "洗剤3室自動投入"],
+  ["세제 자동투입 없음", "洗剤自動投入なし"], ["세제 자동투입", "洗剤自動投入"],
+  ["세제투입 없음", "洗剤投入なし"], ["세제는 직배수형만", "洗剤は給排水接続型のみ"],
+  ["세제투입", "洗剤投入"], ["세제", "洗剤"],
+  ["온수세척", "温水洗浄"], ["온수 세척", "温水洗浄"],
+  ["고온세척", "高温洗浄"], ["고온 도크 세척", "高温ドック洗浄"],
+  ["냉수세척", "冷水洗浄"], ["냉수 세척", "冷水洗浄"],
+  ["스팀 세척·살균", "スチーム洗浄・除菌"], ["스팀살균", "スチーム除菌"],
+  ["스팀 살균", "スチーム除菌"], ["스팀 세척", "スチーム洗浄"],
+  ["열풍건조", "熱風乾燥"], ["온풍건조", "温風乾燥"],
+  ["송풍건조", "送風乾燥"], ["냉풍건조", "冷風乾燥"],
+  ["걸레 세척·건조 없음", "モップ洗浄・乾燥なし"], ["걸레 세척·건조", "モップ洗浄・乾燥"],
+  ["물걸레 세척·건조", "モップ洗浄・乾燥"], ["걸레 세척", "モップ洗浄"],
+  ["도크 자동세척", "ドック自動洗浄"], ["도크 셀프세척", "ドックセルフ洗浄"],
+  ["셀프세척", "セルフ洗浄"], ["자가세척", "セルフ洗浄"],
+  ["실시간 세척", "リアルタイム洗浄"], ["실시간으로 세척", "リアルタイムで洗浄"],
+  ["순환 실시간 세척", "循環リアルタイム洗浄"], ["자동물공급", "自動給水"],
+  ["자동급수", "自動給水"], ["물 자동보충", "自動水補充"],
+  ["물보충", "水補充"], ["자동 세척·건조", "自動洗浄・乾燥"],
+  ["세척·건조 없음", "洗浄・乾燥なし"], ["세척·건조", "洗浄・乾燥"],
+  ["세척", "洗浄"], ["건조", "乾燥"],
+  ["도크 정보 미확인", "ドック情報未確認"], ["도크 없음 (충전 거치대 별도)", "ドックなし（充電スタンド別売り）"],
+  ["도크 없음", "ドックなし"], ["충전 전용 도크", "充電専用ドック"],
+  ["충전 거치대 + 걸레 건조", "充電スタンド＋モップ乾燥"], ["충전 거치대만", "充電スタンドのみ"],
+  ["충전 거치대", "充電スタンド"], ["충전 도크만", "充電ドックのみ"],
+  ["충전 도크", "充電ドック"], ["충전대만 (타워 없음)", "充電台のみ（タワーなし）"],
+  ["스탠딩 충전기", "スタンディング充電器"], ["어댑터 충전", "アダプター充電"],
+  ["자동비움 스테이션", "自動ゴミ収集ステーション"], ["자동비움 타워", "自動ゴミ収集タワー"],
+  ["스테이션", "ステーション"], ["타워", "タワー"],
+  ["도크", "ドック"], ["최대 65일", "最大65日"],
+  ["최대", "最大"], ["공식 비교표는 60℃/45℃ 표기", "公式比較表は60℃/45℃と表記"],
+  ["공식 FAQ 4cm 등반", "公式FAQ：4cm登坂"], ["듀얼스핀 회전형", "デュアルスピン回転式"],
+  ["듀얼 음파진동", "デュアル音波振動"], ["음파진동", "音波振動"],
+  ["듀얼 회전", "デュアル回転"], ["회전 듀얼", "デュアル回転"],
+  ["회전형 듀얼", "デュアル回転"], ["회전형 팝아웃 콤보", "回転式ポップアウトコンボ"],
+  ["회전형 팝아웃", "回転式ポップアウト"], ["회전형", "回転式"],
+  ["회전 패드", "回転パッド"], ["회전 걸레", "回転モップ"],
+  ["회전 삼각 패드", "回転三角パッド"], ["삼각 패드", "三角パッド"],
+  ["고정 패드 리트랙트", "固定パッド、リトラクト式"], ["고정 패드 · 카펫에서 본체 위로 리트랙트", "固定パッド・カーペットでは本体上部へリトラクト"],
+  ["고정 패드", "固定パッド"], ["직진형 패드", "直進型パッド"],
+  ["크롤러", "クローラー"], ["롤러 물걸레", "ローラーモップ"],
+  ["롤러", "ローラー"], ["물걸레 자동분리", "モップ自動着脱"],
+  ["물걸레 자동탈부착", "モップ自動着脱"], ["자동탈부착", "自動着脱"],
+  ["자동분리", "自動分離"], ["자동교체", "自動交換"],
+  ["보온 패드", "保温パッド"], ["확장암 모서리 청소", "拡張アームで隅を清掃"],
+  ["확장암", "拡張アーム"], ["확장형 엣지 물걸레", "拡張式エッジモップ"],
+  ["확장", "拡張"], ["모서리 패드", "隅用パッド"],
+  ["모서리", "隅"], ["엣지 청소", "エッジ清掃"],
+  ["엣지", "エッジ"], ["측면 회전 걸레", "側面回転モップ"],
+  ["사이드브러시", "サイドブラシ"], ["사이드 물걸레", "サイドモップ"],
+  ["양방향 사이드 브러시", "双方向サイドブラシ"], ["리프팅 없음", "リフトなし"],
+  ["리프팅", "リフト"], ["분당", "毎分"],
+  ["회피", "回避"], ["회", "回"],
+  ["개", ""], ["단계", "段階"],
+  ["패드 2장", "パッド2枚"], ["패드 2개", "パッド2個"],
+  ["패드 3개", "パッド3個"], ["패드 3종", "パッド3種"],
+  ["걸레 3종", "モップ3種"], ["패드", "パッド"],
+  ["걸레", "モップ"], ["물걸레", "モップ"],
+  ["본체 100℃ 무빙 스팀", "本体100℃ムービングスチーム"], ["휠리스 주행", "ホイールレス走行"],
+  ["하중", "荷重"], ["스팀", "スチーム"],
+  ["진동", "振動"], ["회전", "回転"],
+  ["장애물회피 없음", "障害物回避なし"], ["장애물회피", "障害物回避"],
+  ["장애물인식", "障害物認識"], ["장애물감지", "障害物感知"],
+  ["장애물", "障害物"], ["사물인식 미지원", "物体認識非対応"],
+  ["AI 사물인식", "AI物体認識"], ["사물인식", "物体認識"],
+  ["AI 액체인식", "AI液体認識"], ["액체인식", "液体認識"],
+  ["AI 바닥인식", "AI床認識"], ["바닥인식", "床認識"],
+  ["구조광", "構造化光"], ["적외선", "赤外線"],
+  ["수납식", "収納式"], ["매립형", "内蔵型"],
+  ["내장", "内蔵"], ["라이다 매핑", "LiDARマッピング"],
+  ["라이다", "LiDAR"], ["카메라 없음", "カメラなし"],
+  ["카메라", "カメラ"], ["듀얼아이", "デュアルアイ"],
+  ["듀얼", "デュアル"], ["트리플", "トリプル"],
+  ["3중", "三重"], ["2줄 레이저", "2ラインレーザー"],
+  ["2라인 레이저", "2ラインレーザー"], ["레이저", "レーザー"],
+  ["초음파", "超音波"], ["센서", "センサー"],
+  ["낭떠러지 센서", "崖センサー"], ["낙하 센서", "落下センサー"],
+  ["범퍼", "バンパー"], ["딥러닝", "ディープラーニング"],
+  ["자이로", "ジャイロ"], ["밝음 감지 센서 (매핑 없음)", "明るさ感知センサー（マッピングなし）"],
+  ["앱·지도 미지원", "アプリ・地図非対応"], ["블루라이트 스캔", "ブルーライトスキャン"],
+  ["블루라이트", "ブルーライト"], ["인식 표기", "認識と表記"],
+  ["종+ 인식", "種以上を認識"], ["종 인식", "種を認識"],
+  ["여종", "種以上"], ["종", "種"],
+  ["약", "約"], ["인식", "認識"],
+  ["감지", "感知"], ["이중 문턱 기준", "二重段差基準"],
+  ["이중 문턱", "二重段差"], ["이중", "二重"],
+  ["단일/이중 구분 없음", "単一/二重の区別なし"], ["계단형", "階段型"],
+  ["연속", "連続"], ["문턱 등반", "段差登坂"],
+  ["문턱", "段差"], ["등반", "登坂"],
+  ["다리", "脚"], ["3mm 이상 장애물 미등반", "3mm以上の障害物は登らない"],
+  ["표기 엇갈림", "表記が食い違う"], ["공식 페이지 미표기", "公式ページに表記なし"],
+  ["공식", "公式"], ["병기", "併記"],
+  ["모터 최대 진공도", "モーター最大真空度"], ["제조사 미공개", "メーカー非公開"],
+  ["제조사 미표기", "メーカー表記なし"], ["제조사", "メーカー"],
+  ["흡입 기능 없음 (물걸레 전용)", "吸引機能なし（水拭き専用）"], ["흡입 기능 없음", "吸引機能なし"],
+  ["흡입", "吸引"], ["미표기", "表記なし"],
+  ["공식스토어", "公式ストア"], ["공식몰", "公式モール"],
+  ["공식가", "公式価格"], ["표기가", "表示価格"],
+  ["정상가", "通常価格"], ["소비자가", "消費者価格"],
+  ["권장소비자가", "希望小売価格"], ["마케팅 가격", "マーケティング価格"],
+  ["런칭 프로모션가", "発売プロモーション価格"], ["사전예약가", "事前予約価格"],
+  ["판매처 정가 표기", "販売店の定価表記"], ["판매가 표기", "販売価格表記"],
+  ["판매가", "販売価格"], ["최초출고가", "初回出荷価格"],
+  ["출고가", "出荷価格"], ["출시가", "発売価格"],
+  ["예정가", "予定価格"], ["기준가", "基準価格"],
+  ["정가 표기", "定価表記"], ["정가", "定価"],
+  ["최저가", "最安値"], ["쿠팡가 기준", "Coupang価格基準"],
+  ["쿠팡가", "Coupang価格"], ["쿠팡", "Coupang"],
+  ["네이버", "Naver"], ["다나와 해외구매 표기", "Danawa海外購入表記"],
+  ["다나와 물통형 표기가", "Danawaタンク型表示価格"], ["다나와 최저", "Danawa最安"],
+  ["다나와", "Danawa"], ["에누리", "Enuri"],
+  ["하이마트", "Hi-Mart"], ["국내 정식 유통·정가 미확인 (해외 모델)", "韓国正規流通・定価未確認（海外モデル）"],
+  ["국내 정식 유통 미확인", "韓国正規流通未確認"], ["국내 정식 유통", "韓国正規流通"],
+  ["해외 모델", "海外モデル"], ["해외구매", "海外購入"],
+  ["구형·잔여재고 가능", "旧型・残り在庫の可能性"], ["잔여재고성 가격", "残り在庫価格"],
+  ["잔여재고", "残り在庫"], ["품절", "売り切れ"],
+  ["갱신", "更新"], ["확인 글", "確認記事"],
+  ["확인", "確認"], ["수집", "収集"],
+  ["경", "頃"], ["단품 기준가 (설치비 별도)", "単品基準価格（設置費別）"],
+  ["단품 기준가", "単品基準価格"], ["단품", "単品"],
+  ["설치비 별도", "設置費別"], ["별매", "別売り"],
+  ["별도", "別途"], ["오브제·히든스테이션 동일", "Objet・Hidden Station共通"],
+  ["코드별", "コード別"], ["물걸레 전용", "水拭き専用"],
+  ["미확인", "未確認"], ["선택", "選択可"],
+  ["본체", "本体"], ["높이", "高さ"],
+  ["무게", "重量"], ["사용시간", "稼働時間"],
+  ["배터리", "バッテリー"], ["먼지통", "ダストボックス"],
+  ["먼지봉투", "紙パック"], ["먼지", "ゴミ"],
+  ["압축", "圧縮"], ["보관", "保管"],
+  ["카펫", "カーペット"], ["고속충전", "急速充電"],
+  ["충전", "充電"], ["가성비", "コスパ"],
+  ["플래그십", "フラッグシップ"], ["최상위", "最上位"],
+  ["상위형", "上位モデル"], ["중급기", "中級モデル"],
+  ["중급", "中級"], ["보급형", "普及モデル"],
+  ["입문형", "入門モデル"], ["실속형", "実用モデル"],
+  ["일반형", "標準モデル"], ["신모델", "新モデル"],
+  ["신제품", "新製品"], ["신형", "新型"],
+  ["구형", "旧型"], ["모델", "モデル"],
+  ["버전", "バージョン"], ["디자인", "デザイン"],
+  ["초슬림", "超薄型"], ["슬림형", "薄型"],
+  ["저상", "低背"], ["컴팩트", "コンパクト"],
+  ["미니", "ミニ"], ["균형형", "バランス型"],
+  ["국산", "韓国製"], ["기본형", "基本モデル"],
+  ["주력형", "主力モデル"], ["등급", "グレード"],
+  ["성능", "性能"], ["집중", "集中"],
+  ["관리", "管理"], ["필요 없는", "不要"],
+  ["없이", "なしで"], ["더한", "追加した"],
+  ["더해", "加えて"], ["갖춘", "備えた"],
+  ["탑재", "搭載"], ["인식하는", "認識する"],
+  ["피하는", "回避する"], ["닦는", "拭く"],
+  ["관리하는", "管理する"], ["세척하는", "洗浄する"],
+  ["넘는", "乗り越える"], ["접는", "折りたたむ"],
+  ["접혀", "折りたたまれ"], ["적시지 않음", "濡らさない"],
+  ["갈아 끼우는", "交換する"], ["스스로", "自ら"],
+  ["집는", "掴む"], ["걸어 오름", "歩いて登る"],
+  ["키운", "大きくした"], ["줄인", "減らした"],
+  ["뺀", "除いた"], ["유지하고", "維持し"],
+  ["낮춘", "下げた"], ["강화", "強化"],
+  ["내린", "下げた"], ["나온", "発売された"],
+  ["처음 단", "初めて搭載した"], ["처음", "初めて"],
+  ["최초", "最初"], ["유일하게", "唯一"],
+  ["중", "中"], ["모두", "両方"],
+  ["까지", "まで"], ["이내", "以内"],
+  ["이상", "以上"], ["회전 패드 2장", "回転パッド2枚"],
+  ["회전 패드 3개", "回転パッド3個"], ["회전 패드 3종", "回転パッド3種"],
+  ["다나와 최저가", "Danawa最安値"], ["G마켓", "Gmarket"],
+  ["LG몰", "LGモール"], ["LiDAR 없음", "LiDARなし"],
+  ["없음", "なし"], ["실시간", "リアルタイム"],
+  ["온수", "温水"], ["칩", "チップ"],
+  ["양방향", "双方向"], ["옵티컬", "オプティカル"],
+  ["사물·액체인식", "物体・液体認識"], ["사물", "物体"],
+  ["표기", "表記"], ["알리익스프레스 핫딜가", "AliExpressセール価格"],
+  ["알리익스프레스", "AliExpress"], ["핫딜", "セール"],
+  ["미지아", "Mijia"], ["지원", "対応"],
+  ["원", "ウォン"],
+];
+
+const TERM_MAP_ZH = [
+  ["프레스티지", "Prestige"], ["오브제컬렉션", "Objet Collection"],
+  ["쓰리스핀", "3Spin"], ["코드제로", "CordZero"],
+  ["비스포크", "Bespoke"], ["로보킹", "Roboking"],
+  ["옴니사이클론", "OmniCyclone"], ["올인원타워", "全能基站"],
+  ["올인원", "全能"], ["디봇", "DEEBOT"],
+  ["홈봇", "HomeBot"], ["룸바", "Roomba"],
+  ["콤보", "Combo"], ["울트라", "Ultra"],
+  ["플러스", "Plus"], ["슬림", "Slim"],
+  ["엣지2", "Edge 2"], ["로니", "Roni"],
+  ["옴니", "Omni"], ["프로", "Pro"],
+  ["로보락", "石头科技"], ["에브리봇", "Everybot"],
+  ["샤오미", "小米"], ["에코백스", "科沃斯"],
+  ["나르왈", "云鲸"], ["드리미", "追觅"],
+  ["삼성", "三星"], ["오즈모", "OZMO"],
+  ["플렉시암", "FlexiArm"], ["자동 급수·배수", "自动上下水"],
+  ["자동급배수", "自动上下水"], ["자동 급배수", "自动上下水"],
+  ["급배수형", "自动上下水型"], ["급배수", "上下水"],
+  ["직배수형 선택", "自动上下水版可选"], ["직배수형 별도", "自动上下水版另售"],
+  ["직배수 키트 별매", "上下水套件另售"], ["직배수 키트 선택", "上下水套件可选"],
+  ["직배수 지원 표기", "标注支持上下水"], ["직배수는 Master 별도", "上下水为另售的Master版"],
+  ["직배수는 Master", "上下水为Master版"], ["직배수형", "自动上下水型"],
+  ["직배수", "自动上下水"], ["히든스테이션", "Hidden Station"],
+  ["물통형(프리스탠딩)", "水箱型（独立式）"], ["프리스탠딩(물통형)", "独立式（水箱型）"],
+  ["물통형", "水箱型"], ["백리스 사이클론 자동비움", "无尘袋旋风自动集尘"],
+  ["자동비움 없음(본체 압축 보관)", "无自动集尘（机身内压缩存放）"], ["자동 먼지비움", "自动集尘"],
+  ["자동비움", "自动集尘"], ["세제 3칸 자동투입", "3仓自动添加清洁液"],
+  ["세제 자동투입 없음", "无自动添加清洁液"], ["세제 자동투입", "自动添加清洁液"],
+  ["세제투입 없음", "无清洁液添加"], ["세제는 직배수형만", "清洁液仅自动上下水版"],
+  ["세제투입", "添加清洁液"], ["세제", "清洁液"],
+  ["온수세척", "热水清洗"], ["온수 세척", "热水清洗"],
+  ["고온세척", "高温清洗"], ["고온 도크 세척", "高温基站清洗"],
+  ["냉수세척", "冷水清洗"], ["냉수 세척", "冷水清洗"],
+  ["스팀 세척·살균", "蒸汽清洗·杀菌"], ["스팀살균", "蒸汽杀菌"],
+  ["스팀 살균", "蒸汽杀菌"], ["스팀 세척", "蒸汽清洗"],
+  ["열풍건조", "热风烘干"], ["온풍건조", "暖风烘干"],
+  ["송풍건조", "送风烘干"], ["냉풍건조", "冷风烘干"],
+  ["걸레 세척·건조 없음", "无拖布清洗/烘干"], ["걸레 세척·건조", "拖布清洗/烘干"],
+  ["물걸레 세척·건조", "拖布清洗/烘干"], ["걸레 세척", "拖布清洗"],
+  ["도크 자동세척", "基站自动清洗"], ["도크 셀프세척", "基站自清洁"],
+  ["셀프세척", "自清洁"], ["자가세척", "自清洁"],
+  ["실시간 세척", "实时清洗"], ["실시간으로 세척", "实时清洗"],
+  ["순환 실시간 세척", "循环实时清洗"], ["자동물공급", "自动供水"],
+  ["자동급수", "自动补水"], ["물 자동보충", "自动补水"],
+  ["물보충", "补水"], ["자동 세척·건조", "自动清洗/烘干"],
+  ["세척·건조 없음", "无清洗/烘干"], ["세척·건조", "清洗/烘干"],
+  ["세척", "清洗"], ["건조", "烘干"],
+  ["도크 정보 미확인", "基站信息未知"], ["도크 없음 (충전 거치대 별도)", "无基站（充电座另售）"],
+  ["도크 없음", "无基站"], ["충전 전용 도크", "仅充电基站"],
+  ["충전 거치대 + 걸레 건조", "充电座＋拖布烘干"], ["충전 거치대만", "仅充电座"],
+  ["충전 거치대", "充电座"], ["충전 도크만", "仅充电基站"],
+  ["충전 도크", "充电基站"], ["충전대만 (타워 없음)", "仅充电台（无塔式基站）"],
+  ["스탠딩 충전기", "立式充电器"], ["어댑터 충전", "适配器充电"],
+  ["자동비움 스테이션", "自动集尘基站"], ["자동비움 타워", "自动集尘塔"],
+  ["스테이션", "基站"], ["타워", "塔式基站"],
+  ["도크", "基站"], ["최대 65일", "最长65天"],
+  ["최대", "最大"], ["공식 비교표는 60℃/45℃ 표기", "官方对比表标注60℃/45℃"],
+  ["공식 FAQ 4cm 등반", "官方FAQ：可越4cm"], ["듀얼스핀 회전형", "双旋转式"],
+  ["듀얼 음파진동", "双声波振动"], ["음파진동", "声波振动"],
+  ["듀얼 회전", "双旋转"], ["회전 듀얼", "双旋转"],
+  ["회전형 듀얼", "双旋转"], ["회전형 팝아웃 콤보", "旋转弹出式组合"],
+  ["회전형 팝아웃", "旋转弹出式"], ["회전형", "旋转式"],
+  ["회전 패드", "旋转拖布"], ["회전 걸레", "旋转拖布"],
+  ["회전 삼각 패드", "旋转三角拖布"], ["삼각 패드", "三角拖布"],
+  ["고정 패드 리트랙트", "固定拖布，可收起"], ["고정 패드 · 카펫에서 본체 위로 리트랙트", "固定拖布·在地毯上收起至机身上方"],
+  ["고정 패드", "固定拖布"], ["직진형 패드", "直行式拖布"],
+  ["크롤러", "履带式"], ["롤러 물걸레", "滚筒拖布"],
+  ["롤러", "滚筒"], ["물걸레 자동분리", "拖布自动拆卸"],
+  ["물걸레 자동탈부착", "拖布自动拆装"], ["자동탈부착", "自动拆装"],
+  ["자동분리", "自动分离"], ["자동교체", "自动更换"],
+  ["보온 패드", "加热拖布"], ["확장암 모서리 청소", "伸缩臂清洁边角"],
+  ["확장암", "伸缩臂"], ["확장형 엣지 물걸레", "可伸展边角拖布"],
+  ["확장", "伸展"], ["모서리 패드", "边角拖布"],
+  ["모서리", "边角"], ["엣지 청소", "边角清洁"],
+  ["엣지", "边角"], ["측면 회전 걸레", "侧面旋转拖布"],
+  ["사이드브러시", "边刷"], ["사이드 물걸레", "侧边拖布"],
+  ["양방향 사이드 브러시", "双向边刷"], ["리프팅 없음", "无抬升"],
+  ["리프팅", "抬升"], ["분당", "每分钟"],
+  ["회피", "避障"], ["회", "次"],
+  ["개", ""], ["단계", "档"],
+  ["패드 2장", "2块拖布"], ["패드 2개", "2块拖布"],
+  ["패드 3개", "3块拖布"], ["패드 3종", "3种拖布"],
+  ["걸레 3종", "3种拖布"], ["패드", "拖布"],
+  ["걸레", "拖布"], ["물걸레", "拖布"],
+  ["본체 100℃ 무빙 스팀", "机身100℃移动蒸汽"], ["휠리스 주행", "无轮行走"],
+  ["하중", "下压力"], ["스팀", "蒸汽"],
+  ["진동", "振动"], ["회전", "旋转"],
+  ["장애물회피 없음", "无避障"], ["장애물회피", "避障"],
+  ["장애물인식", "障碍物识别"], ["장애물감지", "障碍物感知"],
+  ["장애물", "障碍物"], ["사물인식 미지원", "不支持物体识别"],
+  ["AI 사물인식", "AI物体识别"], ["사물인식", "物体识别"],
+  ["AI 액체인식", "AI液体识别"], ["액체인식", "液体识别"],
+  ["AI 바닥인식", "AI地面识别"], ["바닥인식", "地面识别"],
+  ["구조광", "结构光"], ["적외선", "红外线"],
+  ["수납식", "可收起式"], ["매립형", "嵌入式"],
+  ["내장", "内置"], ["라이다 매핑", "激光雷达建图"],
+  ["라이다", "激光雷达"], ["카메라 없음", "无摄像头"],
+  ["카메라", "摄像头"], ["듀얼아이", "双目"],
+  ["듀얼", "双"], ["트리플", "三重"],
+  ["3중", "三重"], ["2줄 레이저", "双线激光"],
+  ["2라인 레이저", "双线激光"], ["레이저", "激光"],
+  ["초음파", "超声波"], ["센서", "传感器"],
+  ["낭떠러지 센서", "悬崖传感器"], ["낙하 센서", "防跌落传感器"],
+  ["범퍼", "防撞条"], ["딥러닝", "深度学习"],
+  ["자이로", "陀螺仪"], ["밝음 감지 센서 (매핑 없음)", "亮度传感器（无建图）"],
+  ["앱·지도 미지원", "不支持App/地图"], ["블루라이트 스캔", "蓝光扫描"],
+  ["블루라이트", "蓝光"], ["인식 표기", "标注识别"],
+  ["종+ 인식", "种以上识别"], ["종 인식", "种识别"],
+  ["여종", "余种"], ["종", "种"],
+  ["약", "约"], ["인식", "识别"],
+  ["감지", "感知"], ["이중 문턱 기준", "双层门槛标准"],
+  ["이중 문턱", "双层门槛"], ["이중", "双层"],
+  ["단일/이중 구분 없음", "未区分单层/双层"], ["계단형", "阶梯型"],
+  ["연속", "连续"], ["문턱 등반", "越障"],
+  ["문턱", "门槛"], ["등반", "越障"],
+  ["다리", "支腿"], ["3mm 이상 장애물 미등반", "不越过3mm以上障碍物"],
+  ["표기 엇갈림", "标注不一致"], ["공식 페이지 미표기", "官方页面未标注"],
+  ["공식", "官方"], ["병기", "同时标注"],
+  ["모터 최대 진공도", "电机最大真空度"], ["제조사 미공개", "制造商未公开"],
+  ["제조사 미표기", "制造商未标注"], ["제조사", "制造商"],
+  ["흡입 기능 없음 (물걸레 전용)", "无吸力（仅拖地）"], ["흡입 기능 없음", "无吸力功能"],
+  ["흡입", "吸尘"], ["미표기", "未标注"],
+  ["공식스토어", "官方商店"], ["공식몰", "官方商城"],
+  ["공식가", "官方价"], ["표기가", "标示价"],
+  ["정상가", "正常价"], ["소비자가", "消费者价"],
+  ["권장소비자가", "建议零售价"], ["마케팅 가격", "营销价"],
+  ["런칭 프로모션가", "上市促销价"], ["사전예약가", "预订价"],
+  ["판매처 정가 표기", "卖家标注定价"], ["판매가 표기", "标注售价"],
+  ["판매가", "售价"], ["최초출고가", "首次出厂价"],
+  ["출고가", "出厂价"], ["출시가", "发布价"],
+  ["예정가", "预计价格"], ["기준가", "基准价"],
+  ["정가 표기", "标注定价"], ["정가", "定价"],
+  ["최저가", "最低价"], ["쿠팡가 기준", "以Coupang价格为准"],
+  ["쿠팡가", "Coupang价格"], ["쿠팡", "Coupang"],
+  ["네이버", "Naver"], ["다나와 해외구매 표기", "Danawa海外购买标注"],
+  ["다나와 물통형 표기가", "Danawa水箱型标示价"], ["다나와 최저", "Danawa最低"],
+  ["다나와", "Danawa"], ["에누리", "Enuri"],
+  ["하이마트", "Hi-Mart"], ["국내 정식 유통·정가 미확인 (해외 모델)", "韩国正式流通/定价未知（海外型号）"],
+  ["국내 정식 유통 미확인", "韩国正式流通未知"], ["국내 정식 유통", "韩国正式流通"],
+  ["해외 모델", "海外型号"], ["해외구매", "海外购买"],
+  ["구형·잔여재고 가능", "可能为旧款/剩余库存"], ["잔여재고성 가격", "剩余库存价格"],
+  ["잔여재고", "剩余库存"], ["품절", "售罄"],
+  ["갱신", "更新"], ["확인 글", "确认文章"],
+  ["확인", "确认"], ["수집", "收集"],
+  ["경", "左右"], ["단품 기준가 (설치비 별도)", "单机基准价（安装费另计）"],
+  ["단품 기준가", "单机基准价"], ["단품", "单机"],
+  ["설치비 별도", "安装费另计"], ["별매", "另售"],
+  ["별도", "另计"], ["오브제·히든스테이션 동일", "Objet/Hidden Station相同"],
+  ["코드별", "按型号代码"], ["물걸레 전용", "仅拖地"],
+  ["미확인", "未知"], ["선택", "可选"],
+  ["본체", "机身"], ["높이", "高度"],
+  ["무게", "重量"], ["사용시간", "续航"],
+  ["배터리", "电池"], ["먼지통", "尘盒"],
+  ["먼지봉투", "尘袋"], ["먼지", "灰尘"],
+  ["압축", "压缩"], ["보관", "存放"],
+  ["카펫", "地毯"], ["고속충전", "快充"],
+  ["충전", "充电"], ["가성비", "性价比"],
+  ["플래그십", "旗舰"], ["최상위", "顶级"],
+  ["상위형", "高端型号"], ["중급기", "中端型号"],
+  ["중급", "中端"], ["보급형", "入门型号"],
+  ["입문형", "入门型号"], ["실속형", "实用型号"],
+  ["일반형", "标准型号"], ["신모델", "新型号"],
+  ["신제품", "新产品"], ["신형", "新型"],
+  ["구형", "旧款"], ["모델", "型号"],
+  ["버전", "版本"], ["디자인", "设计"],
+  ["초슬림", "超薄"], ["슬림형", "薄型"],
+  ["저상", "低矮"], ["컴팩트", "紧凑"],
+  ["미니", "迷你"], ["균형형", "均衡型"],
+  ["국산", "韩国制造"], ["기본형", "基本款"],
+  ["주력형", "主力型号"], ["등급", "等级"],
+  ["성능", "性能"], ["집중", "专注"],
+  ["관리", "维护"], ["필요 없는", "无需"],
+  ["없이", "无"], ["더한", "增加了"],
+  ["더해", "加上"], ["갖춘", "配备"],
+  ["탑재", "搭载"], ["인식하는", "识别"],
+  ["피하는", "避开"], ["닦는", "拖地"],
+  ["관리하는", "维护"], ["세척하는", "清洗"],
+  ["넘는", "越过"], ["접는", "可折叠"],
+  ["접혀", "折起"], ["적시지 않음", "不会弄湿"],
+  ["갈아 끼우는", "更换"], ["스스로", "自动"],
+  ["집는", "抓取"], ["걸어 오름", "步行越过"],
+  ["키운", "加大"], ["줄인", "减少"],
+  ["뺀", "去掉"], ["유지하고", "保留"],
+  ["낮춘", "降低"], ["강화", "增强"],
+  ["내린", "下放"], ["나온", "推出的"],
+  ["처음 단", "首次搭载"], ["처음", "首次"],
+  ["최초", "首款"], ["유일하게", "唯一"],
+  ["중", "中"], ["모두", "两者"],
+  ["까지", "高达"], ["이내", "以内"],
+  ["이상", "以上"], ["회전 패드 2장", "2块旋转拖布"],
+  ["회전 패드 3개", "3块旋转拖布"], ["회전 패드 3종", "3种旋转拖布"],
+  ["다나와 최저가", "Danawa最低价"], ["G마켓", "Gmarket"],
+  ["LG몰", "LG商城"], ["LiDAR 없음", "无激光雷达"],
+  ["없음", "无"], ["실시간", "实时"],
+  ["온수", "热水"], ["칩", "芯片"],
+  ["양방향", "双向"], ["옵티컬", "光学"],
+  ["사물·액체인식", "物体/液体识别"], ["사물", "物体"],
+  ["표기", "标注"], ["알리익스프레스 핫딜가", "AliExpress特惠价"],
+  ["알리익스프레스", "AliExpress"], ["핫딜", "特惠"],
+  ["미지아", "米家"], ["지원", "支持"],
+  ["원", "韩元"],
+];
+const SORTED_TERMS = [...TERM_MAP].sort((a, b) => b[0].length - a[0].length);
+const SORTED_TERMS_JA = [...TERM_MAP_JA].sort((a, b) => b[0].length - a[0].length);
+const SORTED_TERMS_ZH = [...TERM_MAP_ZH].sort((a, b) => b[0].length - a[0].length);
+function initialLang() {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (["ko", "en", "ja", "zh"].includes(q)) return q;
+  try {
+    const saved = localStorage.getItem("robot-vacuum-db-lang");
+    if (["ko", "en", "ja", "zh"].includes(saved)) return saved;
+  } catch (e) { /* storage unavailable */ }
+  const nav = navigator.language.toLowerCase();
+  if (nav.startsWith("ko")) return "ko";
+  if (nav.startsWith("ja")) return "ja";
+  if (nav.startsWith("zh")) return "zh";
+  return "en";
+}
+let lang = initialLang();
+// KRW per one unit of each foreign currency.
+let rates = { USD: null, JPY: null, CNY: null }, rateDate = "", rateFetched = false;
+const isForeign = () => lang !== "ko";
+function tPattern(ko) {
+  const ja = lang === "ja";
+  let m;
+  if ((m = ko.match(/^(\d{4}-\d{2}-\d{2}) 확인 · (\d+)일 전$/)))
+    return ja ? m[1] + "確認・" + m[2] + "日前" : m[1] + "确认 · " + m[2] + "天前";
+  if ((m = ko.match(/^(\d{4}-\d{2}-\d{2}) 확인$/)))
+    return ja ? m[1] + "確認" : m[1] + "确认";
+  if ((m = ko.match(/^(\d{4}-\d{2}-\d{2}) 제조사 공식 홈페이지 대조$/)))
+    return ja ? m[1] + "にメーカー公式サイトと照合" : m[1] + "与制造商官方网站核对";
+  if ((m = ko.match(/^핫딜 종료 \((.+)까지였습니다\) — 아래 가격을 확인해 주십시오\.$/)))
+    return ja ? "セール終了（" + m[1] + "まででした）— 下の価格をご確認ください。"
+              : "特惠已结束（截至" + m[1] + "）— 请查看下方价格。";
+  if ((m = ko.match(/^쿠폰 종료 (.+)$/)))
+    return ja ? "クーポン終了 " + m[1] : "优惠券截止 " + m[1];
+  if ((m = ko.match(/^종료 \((.+)\)$/)))
+    return ja ? "終了（" + m[1] + "）" : "已结束（" + m[1] + "）";
+  if ((m = ko.match(/^지금 진행 중인 핫딜 (\d+)건$/)))
+    return ja ? "開催中のセール" + m[1] + "件" : "进行中的特惠 " + m[1] + " 项";
+  if ((m = ko.match(/^핫딜만 보기( \d+)?$/)))
+    return (ja ? "セールのみ表示" : "仅看特惠") + (m[1] || "");
+  if ((m = ko.match(/^전체 (\d+)$/)))
+    return ja ? "全て " + m[1] : "全部 " + m[1];
+  if ((m = ko.match(/^(\d+)곳$/)))
+    return ja ? m[1] + "ブランド" : m[1] + "个品牌";
+  if ((m = ko.match(/^(\d+)개$/)))
+    return ja ? m[1] + "件" : m[1] + "个";
+  if ((m = ko.match(/^([\d.]+) 출시$/)))
+    return ja ? m[1] + "発売" : m[1] + "发布";
+  if ((m = ko.match(/^출시가 (.+)$/)))
+    return ja ? "発売価格 " + m[1] : "发布价 " + m[1];
+  if ((m = ko.match(/^(.+)에서 보기$/)))
+    return ja ? m[1] + "で見る" : "在" + m[1] + "查看";
+  if ((m = ko.match(/^(.+) 로봇청소기$/)))
+    return ja ? tr(m[1]) + " ロボット掃除機" : tr(m[1]) + " 扫地机器人";
+  return null;
+}
+const t = (ko, en) => {
+  if (lang === "ko") return ko;
+  if (lang === "en") return en;
+  const dict = lang === "ja" ? UI_JA : UI_ZH;
+  return dict[ko] ?? tPattern(ko) ?? en;
+};
+const CURRENCY = {
+  en: { code: "USD", symbol: "$", locale: "en-US" },
+  ja: { code: "JPY", symbol: "¥", locale: "ja-JP" },
+  zh: { code: "CNY", symbol: "¥", locale: "zh-CN" },
+};
+function currencyify(s, target) {
+  const cur = CURRENCY[target];
+  if (!cur || !rates[cur.code]) return s;
+  return s.replace(/₩([\d,]+)/g, (m, v) =>
+    cur.symbol + Math.round(parseInt(v.replace(/,/g, ""), 10) / rates[cur.code]).toLocaleString(cur.locale));
+}
+function trAlways(text, target) {
+  target = target || "en";
+  if (!text || target === "ko") return text;
+  const feature = target === "ja" ? FEATURE_JA : target === "zh" ? FEATURE_ZH : FEATURE_EN;
+  const exact = MODEL_EN[text] ?? feature[text];
+  if (exact) return currencyify(exact, target);
+  let s = text.replace(/(\d+(?:\.\d+)?)~(\d+(?:\.\d+)?)만원/g, (m, a, b) =>
+    "₩" + Math.round(parseFloat(a) * 10000).toLocaleString("en-US") + "–₩" + Math.round(parseFloat(b) * 10000).toLocaleString("en-US"));
+  s = s.replace(/(\d+)만원대/g, (m, v) =>
+    target === "ja" ? v + "万ウォン台"
+    : target === "zh" ? v + "万韩元级"
+    : "₩" + (parseInt(v, 10) * 10000).toLocaleString("en-US") + " range");
+  s = s.replace(/(\d+(?:\.\d+)?)만원/g, (m, v) =>
+    "₩" + Math.round(parseFloat(v) * 10000).toLocaleString("en-US"));
+  const terms = target === "ja" ? SORTED_TERMS_JA : target === "zh" ? SORTED_TERMS_ZH : SORTED_TERMS;
+  for (const [ko, translated] of terms) if (s.includes(ko)) s = s.split(ko).join(translated);
+  return currencyify(s.replace(/\s+/g, " ").replace(/\s+([·,)])/g, "$1").trim(), target);
+}
+const tr = text => (lang === "ko" ? text : trAlways(text, lang));
+const BRAND_JA = { ROBOROCK: "Roborock", DREAME: "Dreame", ECOVACS: "Ecovacs", SAMSUNG: "Samsung", LG: "LG", NARWAL: "Narwal", XIAOMI: "Xiaomi", iROBOT: "iRobot", EVERYBOT: "Everybot" };
+const BRAND_ZH = { ROBOROCK: "石头科技", DREAME: "追觅", ECOVACS: "科沃斯", SAMSUNG: "三星", LG: "LG", NARWAL: "云鲸", XIAOMI: "小米", iROBOT: "iRobot", EVERYBOT: "Everybot" };
+const brandName = m => {
+  if (lang === "ko") return m.brand;
+  const map = lang === "ja" ? BRAND_JA : lang === "zh" ? BRAND_ZH : BRAND_EN;
+  return map[m.brandEn] ?? (m.brandEn || tr(m.brand));
+};
+const modelName = m => (lang === "ko" ? m.model : tr(m.model));
+function money(n) {
+  if (n == null) return t("가격 미확인", "Price unconfirmed");
+  const cur = CURRENCY[lang];
+  if (cur) {
+    if (rates[cur.code]) return cur.symbol + Math.round(n / rates[cur.code]).toLocaleString(cur.locale);
+    return "₩" + n.toLocaleString("en-US");
+  }
+  return n.toLocaleString("ko-KR") + "원";
+}
+const won = money;
+function manwon(n) {
+  if (lang !== "ko") return money(n);
+  const v = n / 10000;
+  return (Number.isInteger(v) ? v.toLocaleString("ko-KR") : v.toFixed(1)) + "만원";
+}
+function rateNote() {
+  const cur = CURRENCY[lang];
+  if (!cur) return "";
+  const rate = rates[cur.code];
+  const date = rateDate ? ", " + rateDate : "";
+  if (rate) {
+    const per = rate.toLocaleString("en-US", { maximumFractionDigits: 2 });
+    if (lang === "ja") return "価格はECB参考レート（₩" + per + " = ¥1" + date + "）で円換算しています。決済は韓国ウォン（₩）です。";
+    if (lang === "zh") return "价格按欧洲央行参考汇率换算为人民币（₩" + per + " = ¥1" + date + "）。结算以韩元（₩）为准。";
+    return "Prices in USD converted at ₩" + per + " = $1 (ECB reference rate" + date + "). Checkout is charged in KRW.";
+  }
+  if (lang === "ja") return "価格は韓国ウォン（₩）で表示しています。為替レートを読み込めませんでした。";
+  if (lang === "zh") return "价格以韩元（₩）显示，汇率加载失败。";
+  return "Prices are shown in Korean won (₩); the exchange rate could not be loaded.";
+}
+// Today's USD/JPY/CNY reference rates (ECB via Frankfurter, free, CORS-enabled).
+function fetchRate() {
+  if (rateFetched || lang === "ko") return;
+  rateFetched = true;
+  fetch("https://api.frankfurter.dev/v1/latest?from=USD&to=KRW,JPY,CNY")
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(d => {
+      const r = d && d.rates;
+      if (r && r.KRW > 0 && r.JPY > 0 && r.CNY > 0) {
+        rates = { USD: r.KRW, JPY: r.KRW / r.JPY, CNY: r.KRW / r.CNY };
+        rateDate = d.date || ""; render();
+      }
+    })
+    .catch(() => { /* keep KRW prices */ });
+}
+
+/* ---- catalog ---- */
+const SORTS=[["release","출시일순","Newest first"],["suction","흡입력순","Suction"],["lowest","쿠팡·네이버·알리 최저가순","Lowest Coupang/Naver/AliExpress price"],["priceAsc","출시가격 낮은순","Launch price: low to high"],["priceDesc","출시가격 높은순","Launch price: high to low"],["height","본체 낮은순","Lowest body height"],["runtime","사용시간순","Runtime"],["threshold","문턱 높은순","Threshold climbing"],["name","이름순","Name"]];
+const DOCK_FILTERS=[["autoEmpty","자동 먼지비움","Auto dust emptying"],["hotWash","온수 걸레세척","Hot-water mop washing"],["heatedDry","열풍·온풍 건조","Hot/warm-air drying"],["steam","스팀 살균","Steam sanitizing"],["plumbing","직배수(급배수)형","Plumbed (water supply/drain)"],["aiAvoid","AI 장애물회피","AI obstacle avoidance"]];
 const MOP_FILTERS=["회전","진동","롤러"];
+const MOP_LABELS={ko:{"회전":"회전형","진동":"진동형","롤러":"롤러형"},en:{"회전":"Spinning","진동":"Vibrating","롤러":"Roller"},ja:{"회전":"回転式","진동":"振動式","롤러":"ローラー式"},zh:{"회전":"旋转式","진동":"振动式","롤러":"滚筒式"}};
 const PAGE_SIZE=12;
 const state={models:[],query:"",brand:null,sort:"release",dock:new Set(),mops:new Set(),hotdealOnly:false,linkedOnly:false,showFilters:false,page:1,compareIds:[],notice:""};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=(n,suffix="")=>n==null?"—":n.toLocaleString("ko-KR")+suffix;
-const won=n=>n==null?"가격 미확인":n.toLocaleString("ko-KR")+"원";
-const manwon=n=>{const v=n/10000;return (Number.isInteger(v)?v.toLocaleString("ko-KR"):v.toFixed(1))+"만원";};
-function suctionLabel(m){if(m.suctionPa!=null){const b=m.suctionPa.toLocaleString("ko-KR")+"Pa";return m.suctionNote?b+" ("+m.suctionNote+")":b;}return m.suctionNote||"—";}
+function suctionLabel(m){if(m.suctionPa!=null){const b=m.suctionPa.toLocaleString("ko-KR")+"Pa";return m.suctionNote?b+" ("+tr(m.suctionNote)+")":b;}return tr(m.suctionNote)||"—";}
 const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
 const hotdealLive=m=>!!m.hotdealUrl&&(!m.hotdealUntil||m.hotdealUntil>=todayStr());
 const hotdealEnded=m=>!!m.hotdealUrl&&!!m.hotdealUntil&&m.hotdealUntil<todayStr();
-function shopPrice(m){const p=[m.coupangPriceKrw,m.naverPriceKrw,hotdealLive(m)?m.hotdealPriceKrw:null].filter(x=>x!=null);return p.length?Math.min(...p):null;}
+function shopPrice(m){const p=[m.coupangPriceKrw,m.naverPriceKrw,m.aliPriceKrw,hotdealLive(m)?m.hotdealPriceKrw:null].filter(x=>x!=null);return p.length?Math.min(...p):null;}
 const shopLowest=m=>shopPrice(m)??m.priceKrw;
-const hasBuyLink=m=>!!(m.coupangUrl||m.naverUrl||hotdealLive(m));
+const hasBuyLink=m=>!!(m.coupangUrl||m.naverUrl||m.aliUrl||hotdealLive(m));
 function discountPct(m){const shop=shopPrice(m),base=m.launchPriceKrw??m.priceKrw;if(shop==null||base==null||shop>=base)return null;const pct=Math.round((1-shop/base)*100);return pct>=1?pct:null;}
-function checkedLabel(date){if(!date)return"";const days=Math.floor((Date.parse(todayStr())-Date.parse(date))/86400000);if(Number.isNaN(days))return date+" 확인";if(days<=0)return"오늘 확인";if(days===1)return"어제 확인";return date+" 확인 · "+days+"일 전";}
-function ddayLabel(until){if(!until)return"기간 미정";const days=Math.round((Date.parse(until)-Date.parse(todayStr()))/86400000);if(Number.isNaN(days))return"~"+until;if(days<0)return"종료";if(days===0)return"오늘까지";return"D-"+days+" · ~"+until;}
+function checkedLabel(date){if(!date)return"";const days=Math.floor((Date.parse(todayStr())-Date.parse(date))/86400000);
+  if(Number.isNaN(days))return t(date+" 확인","Checked "+date);
+  if(days<=0)return t("오늘 확인","Checked today");
+  if(days===1)return t("어제 확인","Checked yesterday");
+  return t(date+" 확인 · "+days+"일 전","Checked "+date+" · "+days+" days ago");}
+function ddayLabel(until){if(!until)return t("기간 미정","No end date");const days=Math.round((Date.parse(until)-Date.parse(todayStr()))/86400000);
+  if(Number.isNaN(days))return"~"+until;
+  if(days<0)return t("종료","Ended");
+  if(days===0)return t("오늘까지","Ends today");
+  return"D-"+days+" · ~"+until;}
 function brands(){const map=new Map();for(const m of state.models){const cur=map.get(m.brand)??{brand:m.brand,brandEn:m.brandEn,count:0};cur.count++;map.set(m.brand,cur);}return[...map.values()].sort((a,b)=>b.count-a.count);}
 function filtered(){const q=state.query.trim().toLowerCase();const list=state.models.filter(m=>{
   if(state.brand&&m.brand!==state.brand)return false;
-  if(q&&!(m.brand+" "+m.brandEn+" "+m.model).toLowerCase().includes(q))return false;
+  if(q&&!(m.brand+" "+m.brandEn+" "+m.model+" "+trAlways(m.model)+" "+trAlways(m.feature)).toLowerCase().includes(q))return false;
   for(const k of state.dock)if(!m[k])return false;
-  if(state.mops.size&&![...state.mops].some(t=>m.mopType.includes(t)))return false;
+  if(state.mops.size&&![...state.mops].some(x=>m.mopType.includes(x)))return false;
   if(state.hotdealOnly&&!hotdealLive(m))return false;
   if(state.linkedOnly&&!hasBuyLink(m))return false;
   return true;});
@@ -238,17 +1692,17 @@ function filtered(){const q=state.query.trim().toLowerCase();const list=state.mo
     case"height":return num(a.heightCm,1)-num(b.heightCm,1);
     case"runtime":return num(b.runtimeMin,-1)-num(a.runtimeMin,-1);
     case"threshold":return num(b.thresholdCm,-1)-num(a.thresholdCm,-1);
-    case"name":return(a.brand+" "+a.model).localeCompare(b.brand+" "+b.model,"ko");
+    case"name":return isForeign()?(brandName(a)+" "+modelName(a)).localeCompare(brandName(b)+" "+modelName(b),lang==="zh"?"zh-CN":lang):(a.brand+" "+a.model).localeCompare(b.brand+" "+b.model,"ko");
     default:return(b.releaseYm??"").localeCompare(a.releaseYm??"");}});}
 const hotdeals=()=>state.models.filter(hotdealLive).sort((a,b)=>(a.hotdealUntil||"9999").localeCompare(b.hotdealUntil||"9999"));
 const activeFilterCount=()=>state.dock.size+state.mops.size+(state.hotdealOnly?1:0)+(state.linkedOnly?1:0);
 function schematicHtml(brandEn,cls){
   const hue=[...String(brandEn||"")].reduce((a,c)=>a+c.charCodeAt(0),0)%360;
-  return'<span class="'+cls+' photo-fallback" role="img" aria-label="'+esc(brandEn)+' 로봇청소기 개략도"><svg viewBox="0 0 64 64" width="60%" height="60%"><circle cx="32" cy="32" r="29" fill="hsl('+hue+' 45% 90%)" stroke="hsl('+hue+' 45% 55%)" stroke-width="2.5"/><path d="M8 26a29 29 0 0 1 48 0" fill="none" stroke="hsl('+hue+' 45% 55%)" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="24" r="8" fill="#333"/><circle cx="32" cy="24" r="3.5" fill="#0064ff"/><circle cx="20" cy="44" r="3" fill="hsl('+hue+' 45% 55%)"/><circle cx="44" cy="44" r="3" fill="hsl('+hue+' 45% 55%)"/></svg></span>';}
+  return'<span class="'+cls+' photo-fallback" role="img" aria-label="'+esc(brandEn)+" "+t("로봇청소기 개략도","robot vacuum schematic")+'"><svg viewBox="0 0 64 64" width="60%" height="60%"><circle cx="32" cy="32" r="29" fill="hsl('+hue+' 45% 90%)" stroke="hsl('+hue+' 45% 55%)" stroke-width="2.5"/><path d="M8 26a29 29 0 0 1 48 0" fill="none" stroke="hsl('+hue+' 45% 55%)" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="24" r="8" fill="#333"/><circle cx="32" cy="24" r="3.5" fill="#0064ff"/><circle cx="20" cy="44" r="3" fill="hsl('+hue+' 45% 55%)"/><circle cx="44" cy="44" r="3" fill="hsl('+hue+' 45% 55%)"/></svg></span>';}
 // imageUrl may be a data: URI (photo embedded in data.json), a relative path
 // (images/파일명.jpg), or an https URL — all render the same as <img src>.
 function photoHtml(m,cls){const src=String(m.imageUrl||"").trim();
-  if(src)return'<img class="'+cls+'" data-brand-en="'+esc(m.brandEn)+'" src="'+esc(src)+'" alt="'+esc(m.brand+" "+m.model)+' 실제 제품 사진" loading="lazy">';
+  if(src)return'<img class="'+cls+'" data-brand-en="'+esc(m.brandEn)+'" src="'+esc(src)+'" alt="'+esc(brandName(m)+" "+modelName(m))+" "+t("실제 제품 사진","product photo")+'" loading="lazy">';
   return schematicHtml(m.brandEn,cls);}
 // If a photo path is ever wrong/missing, swap in the schematic instead of a broken-image icon.
 document.addEventListener("error",e=>{const img=e.target;
@@ -256,152 +1710,195 @@ document.addEventListener("error",e=>{const img=e.target;
     const tpl=document.createElement("template");
     tpl.innerHTML=schematicHtml(img.dataset.brandEn,img.dataset.fallbackClass||img.className);
     img.replaceWith(tpl.content.firstChild);}},true);
-const verifiedHtml=m=>m.verifiedAt?'<span class="verified">✓ 공식 검증</span>':'<span class="unverified">공식 페이지 없음</span>';
+const verifiedHtml=m=>m.verifiedAt?'<span class="verified">✓ '+t("공식 검증","Verified")+'</span>':'<span class="unverified">'+t("공식 페이지 없음","No official page")+'</span>';
+function hotdealFinal(m){
+  if(m.hotdealPriceKrw!=null)return m.hotdealPriceKrw;
+  const parts=[m.hotdealSalePriceKrw,m.hotdealCouponKrw,m.hotdealCoinKrw,m.hotdealCardKrw,m.hotdealShippingKrw];
+  if(parts.some(v=>v==null))return null;
+  return parts[0]-parts[1]-parts[2]-parts[3]+parts[4];}
+const couponUntilLabel=m=>m.hotdealCouponUntil?t("쿠폰 종료 "+m.hotdealCouponUntil,"Coupon ends "+m.hotdealCouponUntil):"";
+function breakdownHtml(m,large){
+  const rows=[["",t("판매가","Sale price"),m.hotdealSalePriceKrw],
+    ["−",t("쿠폰","Coupon"),m.hotdealCouponKrw,t("없음","None")],
+    ["−",t("코인","Coins"),m.hotdealCoinKrw,t("없음","None")],
+    ["−",t("카드","Card"),m.hotdealCardKrw,t("없음","None")],
+    ["+",t("택배비","Shipping"),m.hotdealShippingKrw,t("무료","Free")]];
+  const fin=hotdealFinal(m);
+  return '<span class="breakdown'+(large?" large":"")+'"><span class="bt"><span>'+t("가격 내역","Price breakdown")+'</span>'+(m.hotdealCouponUntil?'<span>'+esc(couponUntilLabel(m))+'</span>':"")+'</span><span class="rows">'
+    +rows.map(r=>'<span class="row"><span class="k">'+(r[0]?'<span class="sign">'+r[0]+"</span>":"")+r[1]+'</span><span class="v">'+(r[2]==null?t("미확인","Unknown"):r[2]===0&&r[3]?r[3]:won(r[2]))+"</span></span>").join("")
+    +'<span class="row final"><span class="k">'+t("최종가","Final price")+'</span><span class="v">'+(fin!=null?won(fin):t("미확인","Unknown"))+"</span></span>"
+    +"</span></span>";}
 function buyButtons(m,large){
-  const shops=[{name:"쿠팡",price:m.coupangPriceKrw,url:m.coupangUrl,checked:m.coupangCheckedAt},{name:"네이버",price:m.naverPriceKrw,url:m.naverUrl,checked:m.naverCheckedAt}];
-  const lowest=shopPrice(m),anyShop=shops.some(s=>s.url||s.price!=null);
+  const shops=[{name:t("쿠팡","Coupang"),price:m.coupangPriceKrw,url:m.coupangUrl,checked:m.coupangCheckedAt},{name:t("네이버","Naver"),price:m.naverPriceKrw,url:m.naverUrl,checked:m.naverCheckedAt},{name:t("알리","AliExpress"),price:m.aliPriceKrw,url:m.aliUrl,checked:m.aliCheckedAt}];
+  const lowest=shopPrice(m),aliHotdeal=hotdealLive(m)&&m.hotdealStore==="알리익스프레스"&&m.hotdealUrl===m.aliUrl;
   let h='<div class="buy">';
-  if(hotdealLive(m))h+='<a class="buy-hot" href="'+esc(m.hotdealUrl)+'" target="_blank" rel="noreferrer sponsored"><span>핫딜'+(m.hotdealStore?" · "+esc(m.hotdealStore):"")+'</span><span class="title">'+esc(m.hotdealTitle||m.brand+" "+m.model)+'</span>'+(m.hotdealPriceKrw!=null?"<span>"+won(m.hotdealPriceKrw)+"</span>":"")+'<span>'+ddayLabel(m.hotdealUntil)+'</span></a>';
-  if(hotdealEnded(m))h+='<p class="buy-empty">핫딜 종료 ('+esc(m.hotdealUntil)+'까지였습니다) — 아래 가격을 확인해 주십시오.</p>';
-  if(anyShop){h+='<div class="buy-shops'+(large?" large":"")+'">';
+  if(hotdealLive(m)&&!aliHotdeal)h+='<a class="buy-hot" href="'+esc(m.hotdealUrl)+'" target="_blank" rel="noreferrer sponsored"><span>'+t("핫딜","Hot deal")+(m.hotdealStore?" · "+esc(tr(m.hotdealStore)):"")+'</span><span class="title">'+esc(tr(m.hotdealTitle)||brandName(m)+" "+modelName(m))+'</span>'+(m.hotdealPriceKrw!=null?"<span>"+won(m.hotdealPriceKrw)+"</span>":"")+'<span>'+ddayLabel(m.hotdealUntil)+'</span></a>';
+  if(hotdealEnded(m))h+='<p class="buy-empty">'+t("핫딜 종료 ("+esc(m.hotdealUntil)+"까지였습니다) — 아래 가격을 확인해 주십시오.","Hot deal ended ("+esc(m.hotdealUntil)+") — please check the prices below.")+'</p>';
+  {h+='<div class="buy-shops'+(large?" large":"")+'">';
     for(const s of shops){const isLowest=s.price!=null&&lowest!=null&&s.price===lowest;
       const inner=large
-        ?'<span class="name">'+s.name+'에서 보기'+(isLowest?' <span class="lowest-tag">최저</span>':"")+'</span><span class="price">'+(s.price!=null?won(s.price):s.url?"가격 확인":"링크 준비 중")+'</span><span class="checked">'+(s.url?(checkedLabel(s.checked)||"링크 등록됨"):"발급 링크 등록 예정")+'</span>'
-        :'<span class="row"><span class="name">'+s.name+(isLowest?' <span class="lowest-tag">최저</span>':"")+'</span><span class="price">'+(s.price!=null?won(s.price):s.url?"가격 확인":"준비 중")+'</span></span>';
+        ?'<span class="name">'+t(s.name+"에서 보기","View on "+s.name)+(isLowest?' <span class="lowest-tag">'+t("최저","Lowest")+'</span>':"")+'</span><span class="price">'+(s.price!=null?won(s.price):s.url?t("가격 확인","Check price"):t("링크 준비 중","Link coming soon"))+'</span><span class="checked">'+(s.url?(checkedLabel(s.checked)||t("링크 등록됨","Link registered")):t("발급 링크 등록 예정","Affiliate link to be added"))+'</span>'
+        :'<span class="row"><span class="name">'+s.name+(isLowest?' <span class="lowest-tag">'+t("최저","Lowest")+'</span>':"")+'</span><span class="price">'+(s.price!=null?won(s.price):s.url?t("가격 확인","Check price"):t("준비 중","Soon"))+'</span></span>';
       const cls="shop"+(large?" large":"")+(isLowest?" lowest":"");
-      h+=s.url?'<a class="'+cls+'" href="'+esc(s.url)+'" target="_blank" rel="noreferrer sponsored" aria-label="'+esc(m.brand+" "+m.model+" "+s.name)+'에서 보기">'+inner+'</a>'
+      h+=s.url?'<a class="'+cls+'" href="'+esc(s.url)+'" target="_blank" rel="noreferrer sponsored" aria-label="'+esc(t(m.brand+" "+m.model+" "+s.name+"에서 보기","View "+brandName(m)+" "+modelName(m)+" on "+s.name))+'">'+inner+'</a>'
                :'<span class="'+cls+' disabled" aria-disabled="true">'+inner+'</span>';}
     h+='</div>';}
-  else if(!hotdealLive(m))h+='<p class="buy-empty">쿠팡·네이버 가격 링크 준비 중입니다. 위 참고가를 먼저 확인해 주십시오.</p>';
   return h+'</div>';}
 function cardHtml(m){
-  const caps=[["자동비움",m.autoEmpty],["온수세척",m.hotWash],["열풍건조",m.heatedDry],["스팀살균",m.steam],["직배수형",m.plumbing],["AI회피",m.aiAvoid],["문턱 4cm+",(m.thresholdCm??0)>=4],["슬림 8.1cm-",m.heightCm!=null&&m.heightCm<=8.1]].filter(c=>c[1]);
+  const caps=[[t("자동비움","Auto-empty"),m.autoEmpty],[t("온수세척","Hot wash"),m.hotWash],[t("열풍건조","Hot-air dry"),m.heatedDry],[t("스팀살균","Steam"),m.steam],[t("직배수형","Plumbed"),m.plumbing],[t("AI회피","AI avoidance"),m.aiAvoid],[t("문턱 4cm+","Threshold 4cm+"),(m.thresholdCm??0)>=4],[t("슬림 8.1cm-","Slim ≤8.1cm"),m.heightCm!=null&&m.heightCm<=8.1]].filter(c=>c[1]);
   const shop=shopPrice(m),pct=discountPct(m),mainPrice=shop??m.priceKrw??m.launchPriceKrw;
-  const priceLabel=shop!=null?"최저가":m.priceKrw!=null?"참고가":"출시가";
+  const priceLabel=shop!=null?t("최저가","Lowest price"):m.priceKrw!=null?t("참고가","Reference price"):t("출시가","Launch price");
   const compared=state.compareIds.includes(m.id);
   let h='<article class="card"><div class="photo-box">';
-  h+='<button type="button" class="photo-btn" data-action="detail" data-id="'+m.id+'" aria-label="'+esc(m.brand+" "+m.model)+' 상세 보기">'+photoHtml(m,"photo")+'</button>';
-  h+='<div class="badges">'+(hotdealLive(m)?'<span class="badge hot">핫딜 '+ddayLabel(m.hotdealUntil)+'</span>':"")+(pct!=null?'<span class="badge pct">'+pct+'% 할인</span>':"")+'</div>';
-  h+='<button type="button" class="compare-btn'+(compared?" on":"")+'" data-action="compare" data-id="'+m.id+'" aria-pressed="'+compared+'">'+(compared?"✓ 비교 중":"+ 비교")+'</button></div>';
-  h+='<div class="card-body"><p class="meta"><span class="brand">'+esc(m.brand)+'</span><span>'+(m.releaseYm?esc(m.releaseYm)+" 출시":"출시 미확인")+'</span>'+verifiedHtml(m)+'</p>';
-  h+='<button type="button" class="model-name" data-action="detail" data-id="'+m.id+'">'+esc(m.model)+'</button>';
-  h+='<p class="feature" title="'+esc(m.feature)+'">'+esc(m.feature||m.mopType||" ")+'</p>';
-  h+='<dl class="spec-mini">'
-    +'<div><dt>흡입력</dt><dd title="'+esc(suctionLabel(m))+'">'+esc(suctionLabel(m))+'</dd></div>'
-    +'<div><dt>높이</dt><dd>'+(m.heightCm!=null?m.heightCm+"cm":"—")+'</dd></div>'
-    +'<div><dt>문턱</dt><dd>'+(m.thresholdCm!=null?m.thresholdCm+"cm":"—")+'</dd></div>'
-    +'<div><dt>사용시간</dt><dd>'+fmt(m.runtimeMin,"분")+'</dd></div></dl>';
-  if(caps.length)h+='<ul class="caps" aria-label="기능 요약">'+caps.map(c=>"<li>"+c[0]+"</li>").join("")+'</ul>';
+  h+='<button type="button" class="photo-btn" data-action="detail" data-id="'+m.id+'" aria-label="'+esc(t(m.brand+" "+m.model+" 상세 보기","View "+brandName(m)+" "+modelName(m)+" details"))+'">'+photoHtml(m,"photo")+'</button>';
+  h+='<div class="badges">'+(hotdealLive(m)?'<span class="badge hot">'+t("핫딜","Hot deal")+' '+ddayLabel(m.hotdealUntil)+'</span>':"")+(pct!=null?'<span class="badge pct">'+pct+'% '+t("할인","off")+'</span>':"")+'</div>';
+  h+='<button type="button" class="compare-btn'+(compared?" on":"")+'" data-action="compare" data-id="'+m.id+'" aria-pressed="'+compared+'">'+(compared?t("✓ 비교 중","✓ Comparing"):t("+ 비교","+ Compare"))+'</button></div>';
+  h+='<div class="card-body"><p class="meta"><span class="brand">'+esc(brandName(m))+'</span><span>'+(m.releaseYm?t(esc(m.releaseYm)+" 출시","Released "+esc(m.releaseYm)):t("출시 미확인","Release unknown"))+'</span>'+verifiedHtml(m)+'</p>';
+  h+='<button type="button" class="model-name" data-action="detail" data-id="'+m.id+'">'+esc(modelName(m))+'</button>';
+  h+='<p class="feature" title="'+esc(tr(m.feature))+'">'+esc(tr(m.feature)||tr(m.mopType)||" ")+'</p>';
   h+='<div class="price-zone">';
   const base=m.launchPriceKrw??m.priceKrw;
-  if(pct!=null&&base!=null)h+='<p class="strike"><s>'+won(base)+'</s> '+(m.launchPriceKrw!=null?"출시가":"참고가")+'</p>';
-  h+='<p class="main-price">'+(pct!=null?'<span class="pct">'+pct+'%</span>':"")+'<span class="won">'+(mainPrice!=null?won(mainPrice):"가격 미확인")+'</span><span class="label">'+priceLabel+'</span></p>';
-  if(m.priceNote&&shop==null)h+='<p class="price-note" title="'+esc(m.priceNote)+'">'+esc(m.priceNote)+'</p>';
+  if(pct!=null&&base!=null)h+='<p class="strike"><s>'+won(base)+'</s> '+(m.launchPriceKrw!=null?t("출시가","Launch price"):t("참고가","Reference price"))+'</p>';
+  h+='<p class="main-price">'+(pct!=null?'<span class="pct">'+pct+'%</span>':"")+'<span class="won">'+(mainPrice!=null?won(mainPrice):t("가격 미확인","Price unconfirmed"))+'</span><span class="label">'+priceLabel+'</span></p>';
+  if(m.priceNote&&shop==null)h+='<p class="price-note" title="'+esc(tr(m.priceNote))+'">'+esc(tr(m.priceNote))+'</p>';
   h+=buyButtons(m,false);
-  h+='<div class="card-foot"><span>'+(m.launchPriceKrw!=null?"출시가 "+manwon(m.launchPriceKrw):"출시가 미확인")+'</span></div>';
+  h+='<dl class="spec-mini">'
+    +'<div><dt>'+t("흡입력","Suction")+'</dt><dd title="'+esc(suctionLabel(m))+'">'+esc(suctionLabel(m))+'</dd></div>'
+    +'<div><dt>'+t("높이","Height")+'</dt><dd>'+(m.heightCm!=null?m.heightCm+"cm":"—")+'</dd></div>'
+    +'<div><dt>'+t("문턱","Threshold")+'</dt><dd>'+(m.thresholdCm!=null?m.thresholdCm+"cm":"—")+'</dd></div>'
+    +'<div><dt>'+t("사용시간","Runtime")+'</dt><dd>'+fmt(m.runtimeMin,t("분"," min"))+'</dd></div></dl>';
+  if(caps.length)h+='<ul class="caps" aria-label="'+t("기능 요약","Feature summary")+'">'+caps.map(c=>"<li>"+c[0]+"</li>").join("")+'</ul>';
+  h+='<div class="card-foot"><span>'+(m.launchPriceKrw!=null?t("출시가 ","Launch ")+manwon(m.launchPriceKrw):t("출시가 미확인","Launch price unknown"))+'</span></div>';
   return h+'</div></div></article>';}
 const DETAIL_ROWS=[
- ["브랜드",m=>m.brand+" ("+m.brandEn+")"],
- ["출시",m=>m.releaseYm??"미확인"],
- ["출시가격",m=>m.launchPriceKrw!=null?won(m.launchPriceKrw):"미확인"],
- ["참고가격",m=>(m.priceKrw!=null?won(m.priceKrw):"미확인")+(m.priceNote?" · "+m.priceNote:"")],
- ["쿠팡가",m=>m.coupangPriceKrw!=null?won(m.coupangPriceKrw)+(m.coupangCheckedAt?" ("+checkedLabel(m.coupangCheckedAt)+")":""):m.coupangUrl?"링크에서 확인":"링크 준비 중"],
- ["네이버가",m=>m.naverPriceKrw!=null?won(m.naverPriceKrw)+(m.naverCheckedAt?" ("+checkedLabel(m.naverCheckedAt)+")":""):m.naverUrl?"링크에서 확인":"링크 준비 중"],
- ["핫딜",m=>hotdealLive(m)?(m.hotdealStore+" "+m.hotdealTitle+" "+(m.hotdealPriceKrw!=null?won(m.hotdealPriceKrw):"")+" ("+ddayLabel(m.hotdealUntil)+")").trim():hotdealEnded(m)?"종료 ("+m.hotdealUntil+")":"없음"],
- ["흡입력",suctionLabel],
- ["배터리 / 사용시간",m=>fmt(m.batteryMah,"mAh")+" / "+fmt(m.runtimeMin,"분")],
- ["먼지통",m=>fmt(m.dustbinMl,"ml")],
- ["물걸레",m=>m.mopType||"—"],
- ["내비게이션·회피",m=>m.navigation||"—"],
- ["도크",m=>m.dockFeatures||"—"],
- ["문턱 넘기",m=>m.thresholdCm!=null?m.thresholdCm+"cm "+m.thresholdNote:"—"],
- ["본체 높이 / 무게",m=>(m.heightCm!=null?m.heightCm+"cm":"—")+" / "+(m.weightKg!=null?m.weightKg+"kg":"—")],
- ["본체 크기",m=>m.dimensions||"—"],
- ["도크 크기",m=>m.dockDimensions||"—"],
- ["특징",m=>m.feature||"—"],
- ["공식 검증",m=>m.verifiedAt?m.verifiedAt+" 제조사 공식 홈페이지 대조":"공식 한국 페이지 없음 — 비공식 자료 기준"]];
-function modalHtml(title,body){return'<div class="modal-bg" data-action="close-modal-bg"><div class="modal" role="dialog" aria-modal="true" aria-label="'+esc(title)+'"><div class="modal-head"><h2>'+esc(title)+'</h2><button type="button" class="close" data-action="close-modal" aria-label="닫기">✕</button></div>'+body+'</div></div>';}
+ ["브랜드","Brand",m=>isForeign()?brandName(m):m.brand+" ("+m.brandEn+")"],
+ ["출시","Released",m=>m.releaseYm??t("미확인","Unknown")],
+ ["출시가격","Launch price",m=>m.launchPriceKrw!=null?won(m.launchPriceKrw):t("미확인","Unknown")],
+ ["참고가격","Reference price",m=>(m.priceKrw!=null?won(m.priceKrw):t("미확인","Unknown"))+(m.priceNote?" · "+tr(m.priceNote):"")],
+ ["쿠팡가","Coupang price",m=>m.coupangPriceKrw!=null?won(m.coupangPriceKrw)+(m.coupangCheckedAt?" ("+checkedLabel(m.coupangCheckedAt)+")":""):m.coupangUrl?t("링크에서 확인","Check via link"):t("링크 준비 중","Link coming soon")],
+ ["네이버가","Naver price",m=>m.naverPriceKrw!=null?won(m.naverPriceKrw)+(m.naverCheckedAt?" ("+checkedLabel(m.naverCheckedAt)+")":""):m.naverUrl?t("링크에서 확인","Check via link"):t("링크 준비 중","Link coming soon")],
+ ["알리가","AliExpress price",m=>m.aliPriceKrw!=null?won(m.aliPriceKrw)+(m.aliCheckedAt?" ("+checkedLabel(m.aliCheckedAt)+")":""):m.aliUrl?t("링크에서 확인","Check via link"):t("링크 준비 중","Link coming soon")],
+ ["핫딜","Hot deal",m=>hotdealLive(m)?(tr(m.hotdealStore)+" "+tr(m.hotdealTitle)+" "+(m.hotdealPriceKrw!=null?won(m.hotdealPriceKrw):"")+" ("+ddayLabel(m.hotdealUntil)+(m.hotdealCouponUntil?" · "+couponUntilLabel(m):"")+")").trim():hotdealEnded(m)?t("종료 ("+m.hotdealUntil+")","Ended ("+m.hotdealUntil+")"):t("없음","None")],
+ ["흡입력","Suction",suctionLabel],
+ ["배터리 / 사용시간","Battery / Runtime",m=>fmt(m.batteryMah,"mAh")+" / "+fmt(m.runtimeMin,t("분"," min"))],
+ ["먼지통","Dustbin",m=>fmt(m.dustbinMl,"ml")],
+ ["물걸레","Mop",m=>tr(m.mopType)||"—"],
+ ["내비게이션·회피","Navigation / Avoidance",m=>tr(m.navigation)||"—"],
+ ["도크","Dock",m=>tr(m.dockFeatures)||"—"],
+ ["문턱 넘기","Threshold climbing",m=>m.thresholdCm!=null?m.thresholdCm+"cm "+tr(m.thresholdNote):"—"],
+ ["본체 높이 / 무게","Height / Weight",m=>(m.heightCm!=null?m.heightCm+"cm":"—")+" / "+(m.weightKg!=null?m.weightKg+"kg":"—")],
+ ["본체 크기","Robot size",m=>m.dimensions||"—"],
+ ["도크 크기","Dock size",m=>m.dockDimensions||"—"],
+ ["특징","Highlight",m=>tr(m.feature)||"—"],
+ ["공식 검증","Official verification",m=>m.verifiedAt?t(m.verifiedAt+" 제조사 공식 홈페이지 대조","Checked against the manufacturer's official page on "+m.verifiedAt):t("공식 한국 페이지 없음 — 비공식 자료 기준","No official Korean page — based on unofficial sources")]];
+function modalHtml(title,body){return'<div class="modal-bg" data-action="close-modal-bg"><div class="modal" role="dialog" aria-modal="true" aria-label="'+esc(title)+'"><div class="modal-head"><h2>'+esc(title)+'</h2><button type="button" class="close" data-action="close-modal" aria-label="'+t("닫기","Close")+'">✕</button></div>'+body+'</div></div>';}
 function openDetail(m){
   const pct=discountPct(m),shop=shopPrice(m),base=m.launchPriceKrw??m.priceKrw;
-  let h='<div class="detail-photo">'+photoHtml(m,"")+(hotdealLive(m)?'<span class="badge hot">핫딜 '+ddayLabel(m.hotdealUntil)+'</span>':"")+'</div>';
-  h+='<p class="meta" style="margin-top:1rem;font-size:13px"><span class="brand">'+esc(m.brand+" · "+m.brandEn)+'</span><span>'+(m.releaseYm?esc(m.releaseYm)+" 출시":"출시 미확인")+'</span>'+verifiedHtml(m)+'</p>';
-  if(m.feature)h+='<p class="detail-feature">'+esc(m.feature)+'</p>';
+  let h='<div class="detail-photo">'+photoHtml(m,"")+(hotdealLive(m)?'<span class="badge hot">'+t("핫딜","Hot deal")+' '+ddayLabel(m.hotdealUntil)+'</span>':"")+'</div>';
+  h+='<p class="meta" style="margin-top:1rem;font-size:13px"><span class="brand">'+esc(isForeign()?brandName(m):m.brand+" · "+m.brandEn)+'</span><span>'+(m.releaseYm?t(esc(m.releaseYm)+" 출시","Released "+esc(m.releaseYm)):t("출시 미확인","Release unknown"))+'</span>'+verifiedHtml(m)+'</p>';
+  if(m.feature)h+='<p class="detail-feature">'+esc(tr(m.feature))+'</p>';
   h+='<div class="price-box">';
-  if(pct!=null&&base!=null)h+='<p class="strike"><s>'+won(base)+'</s> '+(m.launchPriceKrw!=null?"출시가":"참고가")+'</p>';
-  h+='<p class="main-price">'+(pct!=null?'<span class="pct">'+pct+'%</span>':"")+'<span class="won">'+won(shop??m.priceKrw??m.launchPriceKrw)+'</span><span class="label">'+(shop!=null?"쿠팡·네이버 최저가":m.priceKrw!=null?"참고가":"출시가")+'</span></p>';
-  if(m.priceNote)h+='<p class="price-note" style="white-space:normal">'+esc(m.priceNote)+'</p>';
+  if(pct!=null&&base!=null)h+='<p class="strike"><s>'+won(base)+'</s> '+(m.launchPriceKrw!=null?t("출시가","Launch price"):t("참고가","Reference price"))+'</p>';
+  h+='<p class="main-price">'+(pct!=null?'<span class="pct">'+pct+'%</span>':"")+'<span class="won">'+won(shop??m.priceKrw??m.launchPriceKrw)+'</span><span class="label">'+(shop!=null?t("쿠팡·네이버·알리 최저가","Lowest Coupang/Naver/AliExpress price"):m.priceKrw!=null?t("참고가","Reference price"):t("출시가","Launch price"))+'</span></p>';
+  if(m.priceNote)h+='<p class="price-note" style="white-space:normal">'+esc(tr(m.priceNote))+'</p>';
   h+=buyButtons(m,true);
-  h+='<p class="disclosure" style="padding-top:.6rem">쿠팡 파트너스 및 네이버 쇼핑 커넥트 활동의 일환으로 구매 시 일정액의 수수료를 제공받을 수 있습니다.</p></div>';
-  h+='<h3 style="margin:1.5rem 0 0;font-size:1rem;font-weight:800">상세 스펙</h3><dl class="detail-rows">'
-    +DETAIL_ROWS.map(r=>'<div class="detail-row"><dt>'+r[0]+'</dt><dd>'+esc(r[1](m))+'</dd></div>').join("")+'</dl>';
-  if(m.sourceUrl)h+='<p class="source">'+(m.verifiedAt?"공식 출처":"비공식 출처")+': <a href="'+esc(m.sourceUrl)+'" target="_blank" rel="noreferrer">'+esc(m.sourceUrl)+'</a></p>';
-  $("modal-root").innerHTML=modalHtml(m.brand+" "+m.model,h);}
+  if(hotdealLive(m))h+=breakdownHtml(m,true);
+  h+='<p class="disclosure" style="padding-top:.6rem">'+t("쿠팡 파트너스, 네이버 쇼핑 커넥트, 알리익스프레스 어필리에이트 활동의 일환으로 구매 시 일정액의 수수료를 제공받을 수 있습니다.","Affiliate links (Coupang Partners / Naver Shopping Connect / AliExpress Affiliates); a commission may be earned on purchases.")+(isForeign()?" "+rateNote():"")+'</p></div>';
+  h+='<h3 style="margin:1.5rem 0 0;font-size:1rem;font-weight:800">'+t("상세 스펙","Full specs")+'</h3><dl class="detail-rows">'
+    +DETAIL_ROWS.map(r=>'<div class="detail-row"><dt>'+t(r[0],r[1])+'</dt><dd>'+esc(r[2](m))+'</dd></div>').join("")+'</dl>';
+  if(m.sourceUrl)h+='<p class="source">'+(m.verifiedAt?t("공식 출처","Official source"):t("비공식 출처","Unofficial source"))+': <a href="'+esc(m.sourceUrl)+'" target="_blank" rel="noreferrer">'+esc(m.sourceUrl)+'</a></p>';
+  $("modal-root").innerHTML=modalHtml(brandName(m)+" "+modelName(m),h);}
 function openCompare(){
   const models=state.compareIds.map(id=>state.models.find(m=>m.id===id)).filter(Boolean);
   if(models.length<2)return;
-  let h='<table class="compare"><thead><tr><th class="row-label">항목</th>'
-    +models.map(m=>"<th>"+photoHtml(m,"")+'<span class="c-brand">'+esc(m.brand)+'</span><span class="c-model">'+esc(m.model)+"</span></th>").join("")
+  let h='<table class="compare"><thead><tr><th class="row-label">'+t("항목","Item")+'</th>'
+    +models.map(m=>"<th>"+photoHtml(m,"")+'<span class="c-brand">'+esc(brandName(m))+'</span><span class="c-model">'+esc(modelName(m))+"</span></th>").join("")
     +"</tr></thead><tbody>"
-    +DETAIL_ROWS.slice(1).map(r=>'<tr><th class="row-label">'+r[0]+"</th>"+models.map(m=>"<td>"+esc(r[1](m))+"</td>").join("")+"</tr>").join("")
-    +'</tbody></table><p class="disclosure">흡입력 Pa는 제조사 실험실 수치입니다. W 표기(삼성·LG)와 직접 비교하지 마십시오.</p>';
-  $("modal-root").innerHTML=modalHtml("사양비교",h);}
+    +DETAIL_ROWS.slice(1).map(r=>'<tr><th class="row-label">'+t(r[0],r[1])+"</th>"+models.map(m=>"<td>"+esc(r[2](m))+"</td>").join("")+"</tr>").join("")
+    +'</tbody></table><p class="disclosure">'+t("흡입력 Pa는 제조사 실험실 수치입니다. W 표기(삼성·LG)와 직접 비교하지 마십시오.","Suction Pa figures are manufacturer lab values. Do not compare them directly with watt (W) ratings (Samsung/LG).")+'</p>';
+  $("modal-root").innerHTML=modalHtml(t("사양비교","Compare specs"),h);}
+function applyStatic(){
+  document.documentElement.lang=lang==="zh"?"zh-CN":lang;
+  document.title=t("로봇청소기 DB — 스펙·가격 비교","Robot Vacuum DB — Specs & Price Comparison");
+  $("page-desc").setAttribute("content",t("제조사 공식 홈페이지로 검증한 로봇청소기 스펙과 쿠팡·네이버·알리 가격을 모델별로 비교합니다.","Compare robot vacuum specs verified against manufacturer pages, with Coupang, Naver and AliExpress prices per model."));
+  $("logo-text").textContent=t("로봇청소기","Robot Vacuum ");
+  $("main-nav").setAttribute("aria-label",t("주요 메뉴","Main menu"));
+  $("nav-lang").value=lang;
+  $("search-label").textContent=t("모델 검색","Search models");
+  $("search-name").placeholder=t("모델명을 검색해 보십시오  예: S10, 디봇, 스팀","Search models  e.g. S10, DEEBOT, Steam");
+  $("banner").setAttribute("aria-label",t("안내","Overview"));
+  $("banner-sub").textContent=t("제조사 공식 홈페이지로 검증한 스펙과 쿠팡·네이버·알리 가격을 모델별로 모았습니다.","Specs verified against manufacturer pages, with Coupang, Naver and AliExpress prices for each model.");
+  $("brands-section").setAttribute("aria-label",t("브랜드 선택","Choose a brand"));
+  $("sort-label").textContent=t("정렬","Sort");
+  $("sort").setAttribute("aria-label",t("정렬","Sort"));
+  $("sort").innerHTML=SORTS.map(s=>'<option value="'+s[0]+'">'+t(s[1],s[2])+"</option>").join("");
+  $("sort").value=state.sort;
+  $("list-section").setAttribute("aria-label",t("모델 목록","Model list"));
+  $("disclosure").textContent=t("쿠팡·네이버·알리익스프레스 버튼은 쿠팡 파트너스, 네이버 쇼핑 커넥트, 알리익스프레스 어필리에이트 활동의 일환으로, 구매 시 일정액의 수수료를 제공받을 수 있습니다. 표시 가격은 확인일 기준이라 실제 판매가와 다를 수 있습니다.","Coupang, Naver and AliExpress buttons are affiliate links (Coupang Partners / Naver Shopping Connect / AliExpress Affiliates); a commission may be earned on purchases. Prices are as of the checked date and may differ from the actual selling price.")+(isForeign()?" "+rateNote():"");
+  $("guide").setAttribute("aria-label",t("스펙 읽는 법","How to read the specs"));
+  $("guide-title").textContent=t("스펙 읽는 법","How to read the specs");
+  $("guide-body").textContent=t("스펙은 제조사 공식 홈페이지와 대조해 검증했습니다(카드의 공식 검증 표시). 공식 한국 페이지가 없는 모델은 그렇게 표시했습니다. 본체 높이는 라이다 수납 시 최소 높이, 로보락 사용시간은 공식 저소음 모드 기준입니다. 흡입력 Pa는 제조사 실험실 수치라 브랜드끼리 그대로 비교하기 어렵고, 삼성·LG는 W로 표기해 Pa 순위에서 제외했습니다. AI 장애물회피는 AI 사물인식만 해당합니다(구조광 회피 제외).","Specs were checked against each manufacturer's official pages (see the verified badge on each card); models without an official Korean page are marked as such. Body height is the minimum with the LiDAR retracted, and Roborock runtimes use the official quiet mode. Suction Pa figures are manufacturer lab values and are not directly comparable across brands; Samsung and LG state suction in watts and are excluded from the Pa ranking. AI obstacle avoidance means AI object recognition only (structured-light avoidance excluded).");
+}
 function render(){
+  applyStatic();
   const ms=state.models,bs=brands(),list=filtered(),deals=hotdeals();
   const pageCount=Math.max(1,Math.ceil(list.length/PAGE_SIZE));
   const page=Math.min(state.page,pageCount);state.page=page;
   const items=list.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE);
   $("notice").innerHTML=state.notice?'<p class="notice" role="status">'+esc(state.notice)+"</p>":"";
-  $("banner-title").textContent=state.brand?state.brand+" 로봇청소기":"로봇청소기, 스펙부터 가격까지 한 번에 비교";
-  $("stats").innerHTML=[["전체 모델",ms.length+"개"],["브랜드",bs.length+"곳"],["공식 검증",ms.filter(m=>m.verifiedAt).length+"개"],["구매 링크",ms.filter(hasBuyLink).length+"개"]]
+  $("banner-title").textContent=state.brand
+    ?t(state.brand+" 로봇청소기",brandName({brand:state.brand,brandEn:(bs.find(b=>b.brand===state.brand)||{}).brandEn||""})+" Robot Vacuums")
+    :t("로봇청소기, 스펙부터 가격까지 한 번에 비교","Robot vacuums: compare specs and prices in one place");
+  $("stats").innerHTML=[[t("전체 모델","Models"),t(ms.length+"개",""+ms.length)],[t("브랜드","Brands"),t(bs.length+"곳",""+bs.length)],[t("공식 검증","Officially verified"),t(ms.filter(m=>m.verifiedAt).length+"개",""+ms.filter(m=>m.verifiedAt).length)],[t("구매 링크","Buy links"),t(ms.filter(hasBuyLink).length+"개",""+ms.filter(hasBuyLink).length)]]
     .map(s=>"<div><dt>"+s[0]+"</dt><dd>"+s[1]+"</dd></div>").join("");
-  $("brands").innerHTML='<button type="button" class="brand-chip'+(state.brand===null?" on":"")+'" data-action="brand" data-brand="" aria-pressed="'+(state.brand===null)+'">전체 '+ms.length+"</button>"
-    +bs.map(b=>'<button type="button" class="brand-chip'+(state.brand===b.brand?" on":"")+'" data-action="brand" data-brand="'+esc(b.brand)+'" aria-pressed="'+(state.brand===b.brand)+'">'+esc(b.brand)+" "+b.count+"</button>").join("");
+  $("brands").innerHTML='<button type="button" class="brand-chip'+(state.brand===null?" on":"")+'" data-action="brand" data-brand="" aria-pressed="'+(state.brand===null)+'">'+t("전체 ","All ")+ms.length+"</button>"
+    +bs.map(b=>'<button type="button" class="brand-chip'+(state.brand===b.brand?" on":"")+'" data-action="brand" data-brand="'+esc(b.brand)+'" aria-pressed="'+(state.brand===b.brand)+'">'+esc(brandName(b))+" "+b.count+"</button>").join("");
   const navHot=$("nav-hotdeal");
-  navHot.textContent="핫딜"+(deals.length?" "+deals.length:"");
+  navHot.textContent=t("핫딜","Hot deals")+(deals.length?" "+deals.length:"");
   navHot.className=state.hotdealOnly?"on":"";navHot.setAttribute("aria-pressed",state.hotdealOnly);
   const navCmp=$("nav-compare");
-  navCmp.textContent="사양비교"+(state.compareIds.length?" "+state.compareIds.length:"");
+  navCmp.textContent=t("사양비교","Compare")+(state.compareIds.length?" "+state.compareIds.length:"");
   navCmp.disabled=state.compareIds.length<2;
-  $("hotdeals").innerHTML=deals.length?'<section class="hotdeals" aria-label="진행 중 핫딜"><h2>지금 진행 중인 핫딜 '+deals.length+'건</h2><div class="hotdeal-grid">'
-    +deals.map(m=>'<a class="hotdeal-card" href="'+esc(m.hotdealUrl)+'" target="_blank" rel="noreferrer sponsored"><span class="badge hot">핫딜</span> '
-      +(m.hotdealStore?"<b>"+esc(m.hotdealStore)+"</b> ":"")+'<span style="color:var(--dim);font-size:12px">'+ddayLabel(m.hotdealUntil)+'</span>'
-      +'<span style="display:block;margin-top:.35rem;font-size:14px;font-weight:700">'+esc(m.brand+" "+m.model)+'</span>'
-      +'<span style="display:block;font-size:13px;color:var(--dim)">'+esc(m.hotdealTitle||"핫딜 보기")
-      +(m.hotdealPriceKrw!=null?' <b style="color:var(--red)">'+won(m.hotdealPriceKrw)+"</b>":"")+"</span></a>").join("")
+  $("hotdeals").innerHTML=deals.length?'<section class="hotdeals" aria-label="'+t("진행 중 핫딜","Live hot deals")+'"><h2>'+t("지금 진행 중인 핫딜 "+deals.length+"건",deals.length+" live hot deals")+'</h2><div class="hotdeal-grid">'
+    +deals.map(m=>'<a class="hotdeal-card" href="'+esc(m.hotdealUrl)+'" target="_blank" rel="noreferrer sponsored"><span class="badge hot">'+t("핫딜","Hot deal")+'</span> '
+      +(m.hotdealStore?"<b>"+esc(tr(m.hotdealStore))+"</b> ":"")+'<span style="color:var(--dim);font-size:12px">'+ddayLabel(m.hotdealUntil)+'</span>'
+      +'<span style="display:block;margin-top:.35rem;font-size:14px;font-weight:700">'+esc(brandName(m)+" "+modelName(m))+'</span>'
+      +'<span style="display:block;font-size:13px;color:var(--dim)">'+esc(tr(m.hotdealTitle)||t("핫딜 보기","View deal"))
+      +(m.hotdealPriceKrw!=null?' <b style="color:var(--red)">'+won(m.hotdealPriceKrw)+"</b>":"")+"</span>"+breakdownHtml(m,false)+"</a>").join("")
     +"</div></section>":"";
-  $("count").innerHTML="<b>"+list.length+"개</b> 모델"+(list.length?' <span style="font-size:13px">('+((page-1)*PAGE_SIZE+1)+"–"+Math.min(page*PAGE_SIZE,list.length)+"번째)</span>":"");
+  $("count").innerHTML="<b>"+t(list.length+"개",""+list.length)+"</b> "+t("모델","models")+(list.length?' <span style="font-size:13px">('+((page-1)*PAGE_SIZE+1)+"–"+Math.min(page*PAGE_SIZE,list.length)+t("번째","")+")</span>":"");
   const ft=$("filter-toggle"),fc=activeFilterCount();
-  ft.textContent="필터"+(fc?" "+fc:"");ft.className="filter-btn"+(fc?" on":"");ft.setAttribute("aria-expanded",state.showFilters);
-  $("filters").innerHTML=state.showFilters?'<section class="filters" aria-label="상세 필터">'
-    +'<div class="filter-group"><span class="t">도크 기능</span>'+DOCK_FILTERS.map(f=>'<button type="button" class="fchip'+(state.dock.has(f[0])?" on":"")+'" data-action="dock" data-key="'+f[0]+'" aria-pressed="'+state.dock.has(f[0])+'">'+(state.dock.has(f[0])?"✓ ":"")+f[1]+"</button>").join("")+"</div>"
-    +'<div class="filter-group"><span class="t">물걸레 방식</span>'+MOP_FILTERS.map(t=>'<button type="button" class="fchip'+(state.mops.has(t)?" on":"")+'" data-action="mop" data-key="'+t+'" aria-pressed="'+state.mops.has(t)+'">'+(state.mops.has(t)?"✓ ":"")+t+"형</button>").join("")+"</div>"
-    +'<div class="filter-group"><span class="t">가격·링크</span>'
-    +'<button type="button" class="fchip'+(state.hotdealOnly?" on":"")+'" data-action="hotdeal-only" aria-pressed="'+state.hotdealOnly+'">'+(state.hotdealOnly?"✓ ":"")+"핫딜만 보기"+(deals.length?" "+deals.length:"")+"</button>"
-    +'<button type="button" class="fchip'+(state.linkedOnly?" on":"")+'" data-action="linked-only" aria-pressed="'+state.linkedOnly+'">'+(state.linkedOnly?"✓ ":"")+"쿠팡·네이버 링크 있는 모델만</button></div>"
-    +(fc?'<button type="button" class="clear" data-action="clear-filters">필터 모두 지우기</button>':"")
+  ft.textContent=t("필터","Filters")+(fc?" "+fc:"");ft.className="filter-btn"+(fc?" on":"");ft.setAttribute("aria-expanded",state.showFilters);
+  $("filters").innerHTML=state.showFilters?'<section class="filters" aria-label="'+t("상세 필터","Detailed filters")+'">'
+    +'<div class="filter-group"><span class="t">'+t("도크 기능","Dock features")+'</span>'+DOCK_FILTERS.map(f=>'<button type="button" class="fchip'+(state.dock.has(f[0])?" on":"")+'" data-action="dock" data-key="'+f[0]+'" aria-pressed="'+state.dock.has(f[0])+'">'+(state.dock.has(f[0])?"✓ ":"")+t(f[1],f[2])+"</button>").join("")+"</div>"
+    +'<div class="filter-group"><span class="t">'+t("물걸레 방식","Mop type")+'</span>'+MOP_FILTERS.map(x=>'<button type="button" class="fchip'+(state.mops.has(x)?" on":"")+'" data-action="mop" data-key="'+x+'" aria-pressed="'+state.mops.has(x)+'">'+(state.mops.has(x)?"✓ ":"")+MOP_LABELS[lang][x]+"</button>").join("")+"</div>"
+    +'<div class="filter-group"><span class="t">'+t("가격·링크","Price & links")+'</span>'
+    +'<button type="button" class="fchip'+(state.hotdealOnly?" on":"")+'" data-action="hotdeal-only" aria-pressed="'+state.hotdealOnly+'">'+(state.hotdealOnly?"✓ ":"")+t("핫딜만 보기","Hot deals only")+(deals.length?" "+deals.length:"")+"</button>"
+    +'<button type="button" class="fchip'+(state.linkedOnly?" on":"")+'" data-action="linked-only" aria-pressed="'+state.linkedOnly+'">'+(state.linkedOnly?"✓ ":"")+t("쿠팡·네이버·알리 링크 있는 모델만","Only models with Coupang/Naver/AliExpress links")+"</button></div>"
+    +(fc?'<button type="button" class="clear" data-action="clear-filters">'+t("필터 모두 지우기","Clear all filters")+'</button>':"")
     +"</section>":"";
-  $("grid").innerHTML=ms.length===0?'<div class="empty">아직 등록된 모델이 없습니다.</div>'
-    :list.length===0?'<div class="empty">조건에 맞는 모델이 없습니다.<br><button type="button" class="clear" data-action="reset-all">검색·필터 초기화</button></div>'
+  $("grid").innerHTML=ms.length===0?'<div class="empty">'+t("아직 등록된 모델이 없습니다.","No models registered yet.")+'</div>'
+    :list.length===0?'<div class="empty">'+t("조건에 맞는 모델이 없습니다.","No models match your filters.")+'<br><button type="button" class="clear" data-action="reset-all">'+t("검색·필터 초기화","Reset search & filters")+'</button></div>'
     :'<div class="grid">'+items.map(cardHtml).join("")+"</div>";
   if(list.length>PAGE_SIZE){
     const pages=Array.from({length:pageCount},(_,i)=>i+1).filter(p=>p===1||p===pageCount||Math.abs(p-page)<=1);
-    let h='<nav class="pagination" aria-label="페이지"><button type="button" class="page-btn nav" data-action="page" data-page="'+(page-1)+'"'+(page<=1?" disabled":"")+">이전</button>";
+    let h='<nav class="pagination" aria-label="'+t("페이지","Pages")+'"><button type="button" class="page-btn nav" data-action="page" data-page="'+(page-1)+'"'+(page<=1?" disabled":"")+">"+t("이전","Prev")+"</button>";
     pages.forEach((p,i)=>{if(i>0&&pages[i-1]!==p-1)h+='<span style="color:var(--dim)">…</span>';
       h+='<button type="button" class="page-btn'+(p===page?" on":"")+'" data-action="page" data-page="'+p+'"'+(p===page?' aria-current="page"':"")+">"+p+"</button>";});
-    h+='<button type="button" class="page-btn nav" data-action="page" data-page="'+(page+1)+'"'+(page>=pageCount?" disabled":"")+">다음</button></nav>";
+    h+='<button type="button" class="page-btn nav" data-action="page" data-page="'+(page+1)+'"'+(page>=pageCount?" disabled":"")+">"+t("다음","Next")+"</button></nav>";
     $("pagination").innerHTML=h;
   }else $("pagination").innerHTML="";
   const latest=[...ms].filter(m=>m.releaseYm).sort((a,b)=>(b.releaseYm??"").localeCompare(a.releaseYm??"")).slice(0,8);
-  $("latest").innerHTML=latest.length?'<section class="latest" aria-label="최근 출시 모델"><h2>최근 출시 모델</h2><ul>'
+  $("latest").innerHTML=latest.length?'<section class="latest" aria-label="'+t("최근 출시 모델","Latest releases")+'"><h2>'+t("최근 출시 모델","Latest releases")+'</h2><ul>'
     +latest.map(m=>'<li><button type="button" data-action="detail" data-id="'+m.id+'">'
-      +(m.imageUrl?'<img data-brand-en="'+esc(m.brandEn)+'" data-fallback-class="thumb-fallback" src="'+esc(m.imageUrl)+'" alt="'+esc(m.brand+" "+m.model)+' 실제 제품 사진" loading="lazy">':'<span class="thumb-fallback"></span>')
-      +'<span class="info"><span class="name">'+esc(m.brand+" "+m.model)+'</span><span class="sub">'+esc(m.releaseYm)+' 출시</span></span>'
-      +'<span class="launch">'+(m.launchPriceKrw!=null?manwon(m.launchPriceKrw):"출시가 미확인")+"</span></button></li>").join("")
+      +(m.imageUrl?'<img data-brand-en="'+esc(m.brandEn)+'" data-fallback-class="thumb-fallback" src="'+esc(m.imageUrl)+'" alt="'+esc(brandName(m)+" "+modelName(m))+" "+t("실제 제품 사진","product photo")+'" loading="lazy">':'<span class="thumb-fallback"></span>')
+      +'<span class="info"><span class="name">'+esc(brandName(m)+" "+modelName(m))+'</span><span class="sub">'+esc(m.releaseYm)+" "+t("출시","released")+'</span></span>'
+      +'<span class="launch">'+(m.launchPriceKrw!=null?manwon(m.launchPriceKrw):t("출시가 미확인","Launch price unknown"))+"</span></button></li>").join("")
     +"</ul></section>":"";
   const cmp=state.compareIds.map(id=>ms.find(m=>m.id===id)).filter(Boolean);
-  $("tray").innerHTML=cmp.length?'<div class="tray"><div class="wrap"><p>비교 '+cmp.length+"/3<span>"+esc(cmp.map(m=>m.model).join(" vs "))+'</span></p>'
-    +'<button type="button" class="btn outline" data-action="clear-compare">비우기</button>'
-    +'<button type="button" class="btn solid" data-action="show-compare"'+(cmp.length<2?" disabled":"")+">사양비교 보기</button></div></div>":"";}
+  $("tray").innerHTML=cmp.length?'<div class="tray"><div class="wrap"><p>'+t("비교","Compare")+" "+cmp.length+"/3<span>"+esc(cmp.map(m=>modelName(m)).join(" vs "))+'</span></p>'
+    +'<button type="button" class="btn outline" data-action="clear-compare">'+t("비우기","Clear")+'</button>'
+    +'<button type="button" class="btn solid" data-action="show-compare"'+(cmp.length<2?" disabled":"")+">"+t("사양비교 보기","View comparison")+"</button></div></div>":"";}
 function clearFilters(){state.dock.clear();state.mops.clear();state.hotdealOnly=false;state.linkedOnly=false;state.page=1;}
 document.addEventListener("click",e=>{
   const el=e.target.closest("[data-action]");if(!el)return;
@@ -417,7 +1914,7 @@ document.addEventListener("click",e=>{
   else if(action==="detail"){const m=state.models.find(x=>x.id===Number(el.dataset.id));if(m)openDetail(m);}
   else if(action==="compare"){const id=Number(el.dataset.id);
     if(state.compareIds.includes(id))state.compareIds=state.compareIds.filter(x=>x!==id);
-    else if(state.compareIds.length>=3)state.notice="비교는 최대 3개까지 가능합니다.";
+    else if(state.compareIds.length>=3)state.notice=t("비교는 최대 3개까지 가능합니다.","You can compare up to 3 models.");
     else{state.compareIds.push(id);state.notice="";}
     render();}
   else if(action==="clear-compare"){state.compareIds=[];render();}
@@ -426,18 +1923,26 @@ document.addEventListener("click",e=>{
   else if(action==="close-modal-bg"&&e.target===el){$("modal-root").innerHTML="";}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("modal-root").innerHTML="";});
 $("search-name").addEventListener("input",e=>{state.query=e.target.value;state.page=1;render();});
-$("sort").innerHTML=SORTS.map(s=>'<option value="'+s[0]+'">'+s[1]+"</option>").join("");
 $("sort").addEventListener("change",e=>{state.sort=e.target.value;state.page=1;render();});
 $("filter-toggle").addEventListener("click",()=>{state.showFilters=!state.showFilters;render();});
 $("nav-hotdeal").addEventListener("click",()=>{state.hotdealOnly=!state.hotdealOnly;state.page=1;render();});
 $("nav-compare").addEventListener("click",openCompare);
-$("grid").innerHTML='<p style="padding:4rem 0;text-align:center;font-weight:600;color:var(--dim)">불러오는 중…</p>';
+$("nav-lang").addEventListener("change",e=>{
+  lang=e.target.value;
+  try{localStorage.setItem("robot-vacuum-db-lang",lang);}catch(e){/* ignore */}
+  const url=new URL(location.href);url.searchParams.set("lang",lang);
+  history.replaceState(null,"",url);
+  $("modal-root").innerHTML="";
+  fetchRate();render();});
+applyStatic();
+$("grid").innerHTML='<p style="padding:4rem 0;text-align:center;font-weight:600;color:var(--dim)">'+t("불러오는 중…","Loading…")+'</p>';
+fetchRate();
 // Versioned URL + no-cache: GitHub Pages sends max-age=600 and browsers may
 // hold an older data.json (e.g. one from before a model's photo was added),
 // which would keep showing the schematic. Bump the version on data updates.
-fetch("data.json?v=2026-12-23-ts700",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
+fetch("data.json?v=2026-12-23-coupon-until",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
   .then(data=>{state.models=data.models??data;render();})
-  .catch(()=>{$("grid").innerHTML='<div class="empty">목록을 불러오지 못했습니다. data.json이 같은 폴더에 있는지 확인해 주십시오.</div>';});
+  .catch(()=>{$("grid").innerHTML='<div class="empty">'+t("목록을 불러오지 못했습니다. data.json이 같은 폴더에 있는지 확인해 주십시오.","Could not load the list. Please check that data.json is in the same folder.")+'</div>';});
 </script>
 </body>
 </html>
