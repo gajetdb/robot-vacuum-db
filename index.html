@@ -215,6 +215,22 @@ table.compare .c-model{display:block;font-weight:800;line-height:1.3}
 "use strict";
 /* ---- i18n: Korean/English display layer (mirrors client/src/i18n.ts) ---- */
 const FEATURE_EN = {
+  "42,000Pa와 9cm 이중 문턱 등반의 모바 최상위 모델": "MOVA flagship with 42,000Pa and 9cm two-tier threshold climbing",
+  "방과 바닥에 따라 걸레 3종을 스스로 갈아 끼우는 모델": "Auto-swaps three mop pad types by room and floor",
+  "고압 유수 세척 롤러와 9cm 문턱 등반의 롤러 플래그십": "Roller flagship with high-pressure running-water cleaning and 9cm climbing",
+  "롤러 물걸레에 카펫 습기 차단막을 더한 국내 첫 모바 모델": "First MOVA model in Korea, roller mop with a carpet moisture shield",
+  "폭 좁은 도크의 9cm 슬림 롤러 모델": "Slim 9cm roller model with a narrow dock",
+  "수납식 센서와 차체 리프팅으로 문턱을 넘는 회전 패드형": "Rotating-pad model that climbs thresholds with a retractable sensor and chassis lift",
+  "30,000Pa와 100℃ 세척으로 강화된 P 시리즈 상위형": "P-series upper model upgraded to 30,000Pa and 100°C washing",
+  "해외 커뮤니티에서 가성비로 자주 언급되는 회전 패드 모델": "Rotating-pad model often praised for value in overseas communities",
+  "UV-C와 전해수로 살균하는 유피 최상위 롤러 모델": "eufy flagship roller with UV-C and electrolyzed-water sanitizing",
+  "전해수 살균과 직배수 키트를 갖춘 플래그십": "Flagship with electrolyzed-water sanitizing and an optional plumbing kit",
+  "35,000Pa와 사각 본체의 알레르기 대응 롤러 모델": "35,000Pa square-body roller model positioned for allergy care",
+  "스테이션에서 휴대용 청소기를 분리해 쓰는 모델": "Station hides a detachable portable deep cleaner",
+  "국내 공식 판매 중인 유피 롤러 상위형": "Upper eufy roller model officially sold in Korea",
+  "35,000Pa를 중급 가격대로 내린 회전 패드 모델": "Rotating-pad model bringing 35,000Pa to a mid-range price",
+  "카메라 없이 가격을 낮춘 국내 공식 롤러 모델": "Officially sold in Korea; roller model priced down by dropping the camera",
+  "8.5cm 슬림 본체의 입문형 올인원": "Entry all-in-one with a slim 8.5cm body",
   "100℃ 고온 도크 세척의 중급기": "Mid-range model with 100°C hot dock washing",
   "110℃ 스팀으로 닦는 쓰리스핀 신모델": "New 3Spin model that mops with 110°C steam",
   "25,000Pa와 100℃ 세척을 갖춘 회전 패드 상위형": "Upper-tier spinning-pad model with 25,000Pa and 100°C washing",
@@ -331,6 +347,22 @@ const MODEL_EN = {
   "미지아 3C Plus": "Mijia 3C Plus",
   "미지아 M40S": "Mijia M40S",};
 const TERM_MAP = [
+  ["모바", "MOVA"], ["유피", "eufy"], ["앤커코리아", "Anker Korea"],
+  ["전해수 살균", "electrolyzed-water sanitizing"], ["전해수", "electrolyzed water"],
+  ["휴대용 청소기 분리", "detachable portable cleaner"], ["휴대용 청소기", "portable cleaner"],
+  ["상온 송풍건조", "room-temp fan drying"], ["정적 라이다", "static LiDAR"],
+  ["전면 DToF", "front DToF"], ["라인레이저", "line laser"],
+  ["습기 차단막", "moisture shield"], ["온수 물걸레", "hot-water mopping"],
+  ["백리스", "bagless"], ["UV 살균", "UV sanitizing"], ["살균", "sanitizing"],
+  ["표기 엇갈림", "figures conflict"], ["엇갈림", "conflicting figures"],
+  ["미국 정가", "US list price"], ["미국 표기", "US figure"], ["미국", "US"],
+  ["유럽", "Europe"], ["환산", "converted"], ["쿠폰가", "coupon price"],
+  ["국내 정식 판매 미확인", "official Korean sale unconfirmed"],
+  ["국내 미출시", "not launched in Korea"], ["국내 단일", "Korean single-step figure"],
+  ["국내 표기가", "Korean listed price"], ["국내", "Korea"],
+  ["타 채널", "other channels"], ["11번가", "11st"], ["옥션", "Auction"],
+  ["장애물인식", "obstacle recognition"], ["AI 카메라 없음", "no AI camera"],
+  ["카메라 없음", "no camera"], ["AI 카메라", "AI camera"],
   // model / brand names
   ["프레스티지", "Prestige"], ["오브제컬렉션", "Objet Collection"],
   ["쓰리스핀", "3Spin"], ["코드제로", "CordZero"], ["비스포크", "Bespoke"],
@@ -514,7 +546,7 @@ const TERM_MAP = [
   ["핫딜", "hot deal"], ["미지아", "Mijia"], ["지원", "support"], ["원", " KRW"],];
 const BRAND_EN = {
   ROBOROCK: "Roborock", DREAME: "Dreame", ECOVACS: "Ecovacs", SAMSUNG: "Samsung",
-  LG: "LG", NARWAL: "Narwal", XIAOMI: "Xiaomi", iROBOT: "iRobot", EVERYBOT: "Everybot",};
+  LG: "LG", NARWAL: "Narwal", XIAOMI: "Xiaomi", iROBOT: "iRobot", EVERYBOT: "Everybot", MOVA: "MOVA", EUFY: "eufy",};
 const UI_JA = {
   "판매가": "販売価格",
   "쿠폰": "クーポン",
@@ -932,6 +964,22 @@ const UI_ZH = {
 };
 
 const FEATURE_JA = {
+  "42,000Pa와 9cm 이중 문턱 등반의 모바 최상위 모델": "42,000Paと9cm二段乗り越えのMOVA最上位モデル",
+  "방과 바닥에 따라 걸레 3종을 스스로 갈아 끼우는 모델": "部屋と床に合わせてモップ3種を自動交換するモデル",
+  "고압 유수 세척 롤러와 9cm 문턱 등반의 롤러 플래그십": "高圧流水洗浄ローラーと9cm乗り越えのローラーフラッグシップ",
+  "롤러 물걸레에 카펫 습기 차단막을 더한 국내 첫 모바 모델": "ローラーモップにカーペット湿気シールドを加えた韓国初のMOVAモデル",
+  "폭 좁은 도크의 9cm 슬림 롤러 모델": "幅の狭いドックの9cmスリムローラーモデル",
+  "수납식 센서와 차체 리프팅으로 문턱을 넘는 회전 패드형": "収納式センサーと車体リフトで段差を越える回転パッド型",
+  "30,000Pa와 100℃ 세척으로 강화된 P 시리즈 상위형": "30,000Paと100℃洗浄に強化されたPシリーズ上位モデル",
+  "해외 커뮤니티에서 가성비로 자주 언급되는 회전 패드 모델": "海外コミュニティでコスパがよく話題になる回転パッドモデル",
+  "UV-C와 전해수로 살균하는 유피 최상위 롤러 모델": "UV-Cと電解水で除菌するeufy最上位ローラーモデル",
+  "전해수 살균과 직배수 키트를 갖춘 플래그십": "電解水除菌と給排水キットを備えたフラッグシップ",
+  "35,000Pa와 사각 본체의 알레르기 대응 롤러 모델": "35,000Paと四角い本体のアレルギー対応ローラーモデル",
+  "스테이션에서 휴대용 청소기를 분리해 쓰는 모델": "ステーションから携帯クリーナーを取り外して使えるモデル",
+  "국내 공식 판매 중인 유피 롤러 상위형": "韓国で公式販売中のeufyローラー上位モデル",
+  "35,000Pa를 중급 가격대로 내린 회전 패드 모델": "35,000Paを中価格帯に下ろした回転パッドモデル",
+  "카메라 없이 가격을 낮춘 국내 공식 롤러 모델": "カメラを省いて価格を下げた韓国公式ローラーモデル",
+  "8.5cm 슬림 본체의 입문형 올인원": "8.5cmスリム本体の入門オールインワン",
   "100℃ 고온 도크 세척의 중급기": "100℃高温ドック洗浄の中級モデル",
   "110℃ 스팀으로 닦는 쓰리스핀 신모델": "110℃スチームで拭く3Spin新モデル",
   "25,000Pa와 100℃ 세척을 갖춘 회전 패드 상위형": "25,000Paと100℃洗浄を備えた回転パッド上位モデル",
@@ -1016,6 +1064,22 @@ const FEATURE_JA = {
 };
 
 const FEATURE_ZH = {
+  "42,000Pa와 9cm 이중 문턱 등반의 모바 최상위 모델": "42,000Pa与9cm双层越障的MOVA旗舰型号",
+  "방과 바닥에 따라 걸레 3종을 스스로 갈아 끼우는 모델": "根据房间和地面自动更换三种拖布的型号",
+  "고압 유수 세척 롤러와 9cm 문턱 등반의 롤러 플래그십": "高压流水清洗滚筒与9cm越障的滚筒旗舰",
+  "롤러 물걸레에 카펫 습기 차단막을 더한 국내 첫 모바 모델": "韩国首款MOVA型号，滚筒拖布配地毯防潮罩",
+  "폭 좁은 도크의 9cm 슬림 롤러 모델": "窄基站的9cm纤薄滚筒型号",
+  "수납식 센서와 차체 리프팅으로 문턱을 넘는 회전 패드형": "凭借可收纳传感器与车身升降越障的旋转拖布型",
+  "30,000Pa와 100℃ 세척으로 강화된 P 시리즈 상위형": "升级至30,000Pa与100℃清洗的P系列上位型号",
+  "해외 커뮤니티에서 가성비로 자주 언급되는 회전 패드 모델": "在海外社区常因性价比被提及的旋转拖布型号",
+  "UV-C와 전해수로 살균하는 유피 최상위 롤러 모델": "以UV-C和电解水除菌的eufy旗舰滚筒型号",
+  "전해수 살균과 직배수 키트를 갖춘 플래그십": "配备电解水除菌与可选上下水套件的旗舰",
+  "35,000Pa와 사각 본체의 알레르기 대응 롤러 모델": "35,000Pa方形机身的抗过敏滚筒型号",
+  "스테이션에서 휴대용 청소기를 분리해 쓰는 모델": "基站内置可拆卸手持清洁机的型号",
+  "국내 공식 판매 중인 유피 롤러 상위형": "在韩国官方销售的eufy滚筒上位型号",
+  "35,000Pa를 중급 가격대로 내린 회전 패드 모델": "将35,000Pa带到中价位的旋转拖布型号",
+  "카메라 없이 가격을 낮춘 국내 공식 롤러 모델": "去掉摄像头降低价格的韩国官方滚筒型号",
+  "8.5cm 슬림 본체의 입문형 올인원": "8.5cm纤薄机身的入门全能基站型号",
   "100℃ 고온 도크 세척의 중급기": "100℃高温基站清洗的中端型号",
   "110℃ 스팀으로 닦는 쓰리스핀 신모델": "以110℃蒸汽拖地的3Spin新型号",
   "25,000Pa와 100℃ 세척을 갖춘 회전 패드 상위형": "配备25,000Pa与100℃清洗的旋转拖布高端型号",
@@ -1100,6 +1164,22 @@ const FEATURE_ZH = {
 };
 
 const TERM_MAP_JA = [
+  ["모바", "MOVA"], ["유피", "eufy"], ["앤커코리아", "Anker Korea"],
+  ["전해수 살균", "電解水除菌"], ["전해수", "電解水"],
+  ["휴대용 청소기 분리", "携帯クリーナー取り外し可"], ["휴대용 청소기", "携帯クリーナー"],
+  ["상온 송풍건조", "常温送風乾燥"], ["정적 라이다", "固定式ライダー"],
+  ["전면 DToF", "前面DToF"], ["라인레이저", "ラインレーザー"],
+  ["습기 차단막", "湿気シールド"], ["온수 물걸레", "温水モップ"],
+  ["백리스", "紙パックレス"], ["UV 살균", "UV除菌"], ["살균", "除菌"],
+  ["표기 엇갈림", "表記にばらつき"], ["엇갈림", "表記にばらつき"],
+  ["미국 정가", "米国定価"], ["미국 표기", "米国表記"], ["미국", "米国"],
+  ["유럽", "欧州"], ["환산", "換算"], ["쿠폰가", "クーポン価格"],
+  ["국내 정식 판매 미확인", "韓国での公式販売は未確認"],
+  ["국내 미출시", "韓国未発売"], ["국내 단일", "韓国単段表記"],
+  ["국내 표기가", "韓国表示価格"], ["국내", "韓国"],
+  ["타 채널", "他チャネル"], ["11번가", "11st"], ["옥션", "Auction"],
+  ["장애물인식", "障害物認識"], ["AI 카메라 없음", "AIカメラなし"],
+  ["카메라 없음", "カメラなし"], ["AI 카메라", "AIカメラ"],
   ["프레스티지", "Prestige"], ["오브제컬렉션", "Objet Collection"],
   ["쓰리스핀", "3Spin"], ["코드제로", "CordZero"],
   ["비스포크", "Bespoke"], ["로보킹", "Roboking"],
@@ -1303,6 +1383,22 @@ const TERM_MAP_JA = [
 ];
 
 const TERM_MAP_ZH = [
+  ["모바", "MOVA"], ["유피", "eufy"], ["앤커코리아", "Anker Korea"],
+  ["전해수 살균", "电解水除菌"], ["전해수", "电解水"],
+  ["휴대용 청소기 분리", "可拆卸手持清洁机"], ["휴대용 청소기", "手持清洁机"],
+  ["상온 송풍건조", "常温风干"], ["정적 라이다", "静态激光雷达"],
+  ["전면 DToF", "前置DToF"], ["라인레이저", "线激光"],
+  ["습기 차단막", "防潮罩"], ["온수 물걸레", "热水拖地"],
+  ["백리스", "无尘袋"], ["UV 살균", "UV除菌"], ["살균", "除菌"],
+  ["표기 엇갈림", "标注不一"], ["엇갈림", "标注不一"],
+  ["미국 정가", "美国定价"], ["미국 표기", "美国标注"], ["미국", "美国"],
+  ["유럽", "欧洲"], ["환산", "换算"], ["쿠폰가", "优惠券价"],
+  ["국내 정식 판매 미확인", "韩国官方销售未确认"],
+  ["국내 미출시", "韩国未上市"], ["국내 단일", "韩国单层标注"],
+  ["국내 표기가", "韩国标价"], ["국내", "韩国"],
+  ["타 채널", "其他渠道"], ["11번가", "11st"], ["옥션", "Auction"],
+  ["장애물인식", "障碍物识别"], ["AI 카메라 없음", "无AI摄像头"],
+  ["카메라 없음", "无摄像头"], ["AI 카메라", "AI摄像头"],
   ["프레스티지", "Prestige"], ["오브제컬렉션", "Objet Collection"],
   ["쓰리스핀", "3Spin"], ["코드제로", "CordZero"],
   ["비스포크", "Bespoke"], ["로보킹", "Roboking"],
@@ -1596,8 +1692,8 @@ function trAlways(text, target) {
   return currencyify(s.replace(/\s+/g, " ").replace(/\s+([·,)])/g, "$1").trim(), target);
 }
 const tr = text => (lang === "ko" ? text : trAlways(text, lang));
-const BRAND_JA = { ROBOROCK: "Roborock", DREAME: "Dreame", ECOVACS: "Ecovacs", SAMSUNG: "Samsung", LG: "LG", NARWAL: "Narwal", XIAOMI: "Xiaomi", iROBOT: "iRobot", EVERYBOT: "Everybot" };
-const BRAND_ZH = { ROBOROCK: "石头科技", DREAME: "追觅", ECOVACS: "科沃斯", SAMSUNG: "三星", LG: "LG", NARWAL: "云鲸", XIAOMI: "小米", iROBOT: "iRobot", EVERYBOT: "Everybot" };
+const BRAND_JA = { ROBOROCK: "Roborock", DREAME: "Dreame", ECOVACS: "Ecovacs", SAMSUNG: "Samsung", LG: "LG", NARWAL: "Narwal", XIAOMI: "Xiaomi", iROBOT: "iRobot", EVERYBOT: "Everybot", MOVA: "MOVA", EUFY: "eufy" };
+const BRAND_ZH = { ROBOROCK: "石头科技", DREAME: "追觅", ECOVACS: "科沃斯", SAMSUNG: "三星", LG: "LG", NARWAL: "云鲸", XIAOMI: "小米", iROBOT: "iRobot", EVERYBOT: "Everybot", MOVA: "MOVA", EUFY: "eufy" };
 const brandName = m => {
   if (lang === "ko") return m.brand;
   const map = lang === "ja" ? BRAND_JA : lang === "zh" ? BRAND_ZH : BRAND_EN;
@@ -1944,7 +2040,7 @@ fetchRate();
 // Versioned URL + no-cache: GitHub Pages sends max-age=600 and browsers may
 // hold an older data.json (e.g. one from before a model's photo was added),
 // which would keep showing the schematic. Bump the version on data updates.
-fetch("data.json?v=2026-12-23-card-discount",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
+fetch("data.json?v=2026-12-24-mova-eufy",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
   .then(data=>{state.models=data.models??data;render();})
   .catch(()=>{$("grid").innerHTML='<div class="empty">'+t("목록을 불러오지 못했습니다. data.json이 같은 폴더에 있는지 확인해 주십시오.","Could not load the list. Please check that data.json is in the same folder.")+'</div>';});
 </script>
