@@ -46,6 +46,7 @@ main{padding-bottom:8rem}
 .breakdown .final .k{font-weight:800;color:var(--text)}
 .breakdown .final .v{font-weight:800;color:var(--red)}
 .breakdown.large{margin-top:.75rem}.breakdown.large .rows{font-size:13px}
+.breakdown .cardnote{display:block;margin-top:.25rem;font-size:11px;font-weight:600;line-height:1.35;color:var(--dim)}
 .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:1.5rem;border-bottom:1px solid var(--line);padding-bottom:.75rem}
 .toolbar .count{font-size:14px;color:var(--dim);margin:0}.toolbar .count b{color:var(--text);font-weight:800}
 .toolbar .right{margin-left:auto;display:flex;align-items:center;gap:.5rem}
@@ -293,7 +294,8 @@ const FEATURE_EN = {
   "회전 걸레에 36,000Pa를 단 초슬림 플래그십": "Ultra-slim flagship with spinning mops and 36,000Pa",
   "흡입 없이 회전 걸레로만 닦는 물걸레 전용기": "Mop-only robot with spinning pads and no suction",
   "올인원 스테이션 가성비형": "Value all-in-one station model",
-  "알리익스프레스 핫딜 모델": "AliExpress hot-deal model",};
+  "알리익스프레스 핫딜 모델": "AliExpress hot-deal model",
+  "카드 할인: 네이버페이 머니카드 $100 이상 결제 시 −$15 (2026-12-31 23:59까지 · 한국 발송 상품 제외)": "Card discount: −$15 with Naver Pay Money Card on payments of $100 or more (until 2026-12-31 23:59 · items shipped from Korea excluded)",};
 const MODEL_EN = {
   "Q11 프레스티지 AI 올인원": "Q11 Prestige AI All-in-One",
   "Q13 프레스티지 AI 올인원": "Q13 Prestige AI All-in-One",
@@ -1010,6 +1012,7 @@ const FEATURE_JA = {
   "흡입 없이 회전 걸레로만 닦는 물걸레 전용기": "吸引なしで回転モップのみで拭く水拭き専用機",
   "올인원 스테이션 가성비형": "オールインワンステーションのコスパモデル",
   "알리익스프레스 핫딜 모델": "AliExpressセールモデル",
+  "카드 할인: 네이버페이 머니카드 $100 이상 결제 시 −$15 (2026-12-31 23:59까지 · 한국 발송 상품 제외)": "カード割引：Naver Payマネーカードで$100以上の支払い時に−$15（2026-12-31 23:59まで・韓国発送商品は除く）",
 };
 
 const FEATURE_ZH = {
@@ -1093,6 +1096,7 @@ const FEATURE_ZH = {
   "흡입 없이 회전 걸레로만 닦는 물걸레 전용기": "无吸力、仅以旋转拖布拖地的专用机",
   "올인원 스테이션 가성비형": "全能基站性价比型号",
   "알리익스프레스 핫딜 모델": "AliExpress特惠型号",
+  "카드 할인: 네이버페이 머니카드 $100 이상 결제 시 −$15 (2026-12-31 23:59까지 · 한국 발송 상품 제외)": "银行卡优惠：使用Naver Pay Money Card支付$100以上立减$15（截至2026-12-31 23:59 · 韩国发货商品除外）",
 };
 
 const TERM_MAP_JA = [
@@ -1727,7 +1731,7 @@ function breakdownHtml(m,large){
   return '<span class="breakdown'+(large?" large":"")+'"><span class="bt"><span>'+t("가격 내역","Price breakdown")+'</span>'+(m.hotdealCouponUntil?'<span>'+esc(couponUntilLabel(m))+'</span>':"")+'</span><span class="rows">'
     +rows.map(r=>'<span class="row"><span class="k">'+(r[0]?'<span class="sign">'+r[0]+"</span>":"")+r[1]+'</span><span class="v">'+(r[2]==null?t("미확인","Unknown"):r[2]===0&&r[3]?r[3]:won(r[2]))+"</span></span>").join("")
     +'<span class="row final"><span class="k">'+t("최종가","Final price")+'</span><span class="v">'+(fin!=null?won(fin):t("미확인","Unknown"))+"</span></span>"
-    +"</span></span>";}
+    +"</span>"+(m.hotdealCardNote?'<span class="cardnote">'+esc(tr(m.hotdealCardNote))+"</span>":"")+"</span>";}
 function buyButtons(m,large){
   const shops=[{name:t("쿠팡","Coupang"),price:m.coupangPriceKrw,url:m.coupangUrl,checked:m.coupangCheckedAt},{name:t("네이버","Naver"),price:m.naverPriceKrw,url:m.naverUrl,checked:m.naverCheckedAt},{name:t("알리","AliExpress"),price:m.aliPriceKrw,url:m.aliUrl,checked:m.aliCheckedAt}];
   const lowest=shopPrice(m),aliHotdeal=hotdealLive(m)&&m.hotdealStore==="알리익스프레스"&&m.hotdealUrl===m.aliUrl;
@@ -1940,7 +1944,7 @@ fetchRate();
 // Versioned URL + no-cache: GitHub Pages sends max-age=600 and browsers may
 // hold an older data.json (e.g. one from before a model's photo was added),
 // which would keep showing the schematic. Bump the version on data updates.
-fetch("data.json?v=2026-12-23-coupon-until",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
+fetch("data.json?v=2026-12-23-card-discount",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
   .then(data=>{state.models=data.models??data;render();})
   .catch(()=>{$("grid").innerHTML='<div class="empty">'+t("목록을 불러오지 못했습니다. data.json이 같은 폴더에 있는지 확인해 주십시오.","Could not load the list. Please check that data.json is in the same folder.")+'</div>';});
 </script>
