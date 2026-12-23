@@ -432,7 +432,10 @@ $("filter-toggle").addEventListener("click",()=>{state.showFilters=!state.showFi
 $("nav-hotdeal").addEventListener("click",()=>{state.hotdealOnly=!state.hotdealOnly;state.page=1;render();});
 $("nav-compare").addEventListener("click",openCompare);
 $("grid").innerHTML='<p style="padding:4rem 0;text-align:center;font-weight:600;color:var(--dim)">불러오는 중…</p>';
-fetch("data.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
+// Versioned URL + no-cache: GitHub Pages sends max-age=600 and browsers may
+// hold an older data.json (e.g. one from before a model's photo was added),
+// which would keep showing the schematic. Bump the version on data updates.
+fetch("data.json?v=2026-12-23-ts700",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
   .then(data=>{state.models=data.models??data;render();})
   .catch(()=>{$("grid").innerHTML='<div class="empty">목록을 불러오지 못했습니다. data.json이 같은 폴더에 있는지 확인해 주십시오.</div>';});
 </script>
