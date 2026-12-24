@@ -2040,7 +2040,7 @@ fetchRate();
 // Versioned URL + no-cache: GitHub Pages sends max-age=600 and browsers may
 // hold an older data.json (e.g. one from before a model's photo was added),
 // which would keep showing the schematic. Bump the version on data updates.
-fetch("data.json?v=2026-12-24-naver-links",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
+fetch("data.json?v=2026-12-24-ali-prices",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
   .then(data=>{state.models=data.models??data;render();})
   .catch(()=>{$("grid").innerHTML='<div class="empty">'+t("목록을 불러오지 못했습니다. data.json이 같은 폴더에 있는지 확인해 주십시오.","Could not load the list. Please check that data.json is in the same folder.")+'</div>';});
 </script>
