@@ -184,6 +184,7 @@ table.compare .c-model{display:block;font-weight:800;line-height:1.3}
     <h1 id="banner-title">로봇청소기, 스펙부터 가격까지 한 번에 비교</h1>
     <p id="banner-sub">제조사 공식 홈페이지로 검증한 스펙과 쿠팡·네이버·알리 가격을 모델별로 모았습니다.</p>
     <dl class="stats" id="stats"></dl>
+    <p style="margin:.6rem 0 0;display:flex;align-items:center;gap:.5rem;font-size:12px;color:var(--banner-dim)"><span>오늘 / 전체 방문수</span><img src="https://hitscounter.dev/api/count/incr/badge.svg?url=https%3A%2F%2Fgajetdb.github.io%2Frobot-vacuum-db%2F&amp;count_bg=%230064FF&amp;title_bg=%23555555&amp;icon=&amp;icon_color=%23E7E7E7&amp;title=visitors&amp;edge_flat=false" alt="오늘 / 전체 방문수" height="20" loading="lazy"></p>
   </section>
   <p class="disclosure" id="disclosure" style="padding-top:.75rem"></p>
   <section aria-label="브랜드 선택" id="brands-section"><div class="brands" id="brands"></div></section>
@@ -2040,7 +2041,7 @@ fetchRate();
 // Versioned URL + no-cache: GitHub Pages sends max-age=600 and browsers may
 // hold an older data.json (e.g. one from before a model's photo was added),
 // which would keep showing the schematic. Bump the version on data updates.
-fetch("data.json?v=2026-12-24-ali-prices",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
+fetch("data.json?v=2026-12-27-update",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
   .then(data=>{state.models=data.models??data;render();})
   .catch(()=>{$("grid").innerHTML='<div class="empty">'+t("목록을 불러오지 못했습니다. data.json이 같은 폴더에 있는지 확인해 주십시오.","Could not load the list. Please check that data.json is in the same folder.")+'</div>';});
 </script>
