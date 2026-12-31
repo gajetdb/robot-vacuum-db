@@ -21,7 +21,8 @@ nav button{font-weight:600;color:var(--dim);padding:0}nav button.on{font-weight:
 .search svg{position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--accent)}
 .search input{width:100%;border:2px solid var(--accent);border-radius:999px;background:var(--surface);color:var(--text);padding:.9rem 1.25rem .9rem 3rem;font-size:18px;font-weight:500;outline:none}
 main{padding-bottom:8rem}
-.ali-notice{margin-top:.75rem;border-radius:1rem;background:#5b7a8c;color:#fff;padding:1.1rem 1.25rem;font-size:16px;line-height:1.65}.ali-notice h2{margin:0 0 .5rem;font-size:18px;font-weight:800}.ali-notice ul{margin:0;padding-left:1.2rem}.ali-notice li{margin:.35rem 0}.ali-notice .ali-close{display:block;margin:.8rem auto 0;border:1px solid rgba(255,255,255,.7);border-radius:.5rem;padding:.35rem 1rem;color:#fff;font-weight:700;background:rgba(0,0,0,.25)}
+.ali-notice{margin-top:.75rem;border-radius:1rem;background:#5b7a8c;color:#fff;padding:1.1rem 1.25rem;font-size:16px;line-height:1.65}.ali-notice h2{margin:0 0 .5rem;font-size:18px;font-weight:800}.ali-notice ul{margin:0;padding-left:1.2rem}.ali-notice li{margin:.35rem 0}.ali-sale{margin-top:1rem;border-radius:.75rem;background:#0aa6a6;color:#fff;padding:1rem 1.1rem}.ali-sale h3{margin:0 0 .6rem;font-size:17px;font-weight:800}.ali-sale table{border-collapse:collapse;background:#fff;color:#111;border-radius:.5rem;overflow:hidden}.ali-sale th,.ali-sale td{border:1px solid #cfd8dc;padding:.35rem .7rem;font-size:15px;text-align:left}.ali-sale th{background:#eef4f4}.ali-sale code{font-weight:800;color:#007a7a}.ali-sale p{margin:.6rem 0 0;font-size:15px}
+.ali-notice .ali-close{display:block;margin:.8rem auto 0;border:1px solid rgba(255,255,255,.7);border-radius:.5rem;padding:.35rem 1rem;color:#fff;font-weight:700;background:rgba(0,0,0,.25)}
 .notice{margin-top:.75rem;border-radius:.75rem;background:#fff7e0;color:#7a5b00;padding:.6rem 1rem;font-size:14px;font-weight:600}
 .banner{margin-top:2.5rem;border-radius:1.25rem;background:var(--banner);padding:1.75rem 2rem}
 .banner h1{margin:0;font-size:2rem;font-weight:800;line-height:1.35}
@@ -1949,7 +1950,17 @@ function applyStatic(){
       t("제품 가격이 오르거나 코인 할인율이 줄어 할인 종료된 제품도 여전히 괜찮은 가격으로 구매할 수 있습니다.","Even after a deal ends because the price rose or the coin discount shrank, the product may still be worth buying at the remaining price."),
       t("핫딜 정보는 한국 거주자를 기준으로 제공되며, 다른 국가에서는 이용이 불가능할 수 있습니다. Certain information is only available to Korean residents.","Deal information is provided for residents of Korea and may not be available in other countries.")
     ].map(x=>"<li>"+x+"</li>").join("")
-    +'</ul><button type="button" class="ali-close" data-action="close-ali-notice">'+t("알림글 닫기","Hide this notice")+'</button></section>';
+    +'</ul><div class="ali-sale"><h3>'+t("알리 복슬복슬 새해특가 세일 (2027.1.1 ~ 1.7)","AliExpress New Year Sale (Jan 1-7, 2027)")+'</h3>'
+    +'<p style="margin-top:0">'+t("[할인쿠폰 정보] 일부 상품 적용 불가 · 2027-01-01 00:00 ~ 01-07 23:59 (한국시간) · 예열 12.30 ~ 12.31","[Coupon codes] Some items excluded · Jan 1 00:00 - Jan 7 23:59 KST · warm-up Dec 30-31")+'</p>'
+    +'<table><tr><th>'+t("구입","Spend")+'</th><th>'+t("할인","Off")+'</th><th>'+t("할인쿠폰코드","Code")+'</th></tr>'
+    +'<tr><td>$34 (50,000원)</td><td>$4 (6,000원)</td><td><code>KRNY04</code> · <code>KBTY04</code></td></tr>'
+    +'<tr><td>$78 (100,000원)</td><td>$9 (11,500원)</td><td><code>KRNY09</code> · <code>KBTY09</code></td></tr>'
+    +'<tr><td>$150 (200,000원)</td><td>$16 (21,000원)</td><td><code>KRNY16</code> · <code>KBTY16</code></td></tr>'
+    +'<tr><td>$220 (300,000원)</td><td>$23 (31,000원)</td><td><code>KRNY23</code></td></tr>'
+    +'<tr><td>$375 (500,000원)</td><td>$40 (53,000원)</td><td><code>KRNY40</code> · <code>KBTY40</code></td></tr></table>'
+    +'<p>'+t("노란색 쿠폰(KRNY)은 계정등록 쿠폰입니다. 예열 기간 동안 알리앱에서 받거나, 세일이 시작된 이후에는 할인쿠폰 가이드를 참고해 등록하십시오. 할인쿠폰은 한정수량으로 선착순입니다.","KRNY codes are account-registered coupons. Claim them in the AliExpress app during warm-up, or register them after the sale starts. Coupons are limited and first-come, first-served.")+'</p>'
+    +'<p>'+t("[카드할인 정보] 해외직구 상품 전용 · 네이버페이 100,000원 이상 결제 시 7,000원 즉시 할인 (7%) · 한정수량 선착순","[Payment discount] Overseas direct-purchase items only · Naver Pay: 7,000 KRW off payments of 100,000 KRW or more (7%) · limited, first-come")+'</p></div>'
+    +'<button type="button" class="ali-close" data-action="close-ali-notice">'+t("알림글 닫기","Hide this notice")+'</button></section>';
   $("guide").setAttribute("aria-label",t("스펙 읽는 법","How to read the specs"));
   $("guide-title").textContent=t("스펙 읽는 법","How to read the specs");
   $("guide-body").textContent=t("스펙은 제조사 공식 홈페이지와 대조해 검증했습니다(카드의 공식 검증 표시). 공식 한국 페이지가 없는 모델은 그렇게 표시했습니다. 본체 높이는 라이다 수납 시 최소 높이, 로보락 사용시간은 공식 저소음 모드 기준입니다. 흡입력 Pa는 제조사 실험실 수치라 브랜드끼리 그대로 비교하기 어렵고, 삼성·LG는 W로 표기해 Pa 순위에서 제외했습니다. AI 장애물회피는 AI 사물인식만 해당합니다(구조광 회피 제외).","Specs were checked against each manufacturer's official pages (see the verified badge on each card); models without an official Korean page are marked as such. Body height is the minimum with the LiDAR retracted, and Roborock runtimes use the official quiet mode. Suction Pa figures are manufacturer lab values and are not directly comparable across brands; Samsung and LG state suction in watts and are excluded from the Pa ranking. AI obstacle avoidance means AI object recognition only (structured-light avoidance excluded).");
